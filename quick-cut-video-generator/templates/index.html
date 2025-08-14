@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick-Cut Video Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-bottom: 2px solid #4facfe;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"], select, input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #4facfe;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            background: #f8f9ff;
+            transition: background-color 0.3s ease;
+        }
+
+        .file-upload-area:hover {
+            background: #e8f4fd;
+        }
+
+        .file-upload-area input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            cursor: pointer;
+            color: #4facfe;
+            font-weight: 600;
+        }
+
+        .file-upload-label:hover {
+            color: #3d8bfe;
+        }
+
+        .create-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .create-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .create-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .preview-area {
+            margin-top: 30px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .preview-area.show {
+            display: block;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4facfe;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        video {
+            max-width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .download-button {
+            display: inline-block;
+            margin-top: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .download-button:hover {
+            background: #218838;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .selected-file {
+            margin-top: 10px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Quick-Cut Video Generator</h1>
+            <p>Create stunning vertical videos in seconds</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="videoForm">
+                <div class="form-section">
+                    <h3>📝 Text Content</h3>
+                    
+                    <div class="input-group">
+                        <label for="top_headline">Top Headline</label>
+                        <input type="text" id="top_headline" name="top_headline" placeholder="Enter your main headline">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="bar_header">Bar Header Text</label>
+                        <input type="text" id="bar_header" name="bar_header" placeholder="Text for the white bar section">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="body_line_1">Main Body Line 1</label>
+                        <input type="text" id="body_line_1" name="body_line_1" placeholder="First main body text">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="body_line_2">Main Body Line 2</label>
+                        <input type="text" id="body_line_2" name="body_line_2" placeholder="Second main body text">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="body_line_3">Main Body Line 3</label>
+                        <input type="text" id="body_line_3" name="body_line_3" placeholder="Third main body text">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>🎨 Styling</h3>
+                    
+                    <div class="input-group">
+                        <label for="font">Font Family</label>
+                        <select id="font" name="font">
+                            <option value="Arial">Arial</option>
+                            <option value="Montserrat">Montserrat</option>
+                            <option value="Lato">Lato</option>
+                            <option value="Roboto">Roboto</option>
+                            <option value="Oswald">Oswald</option>
+                            <option value="Open Sans">Open Sans</option>
+                            <option value="Helvetica">Helvetica</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>🎵 Audio</h3>
+                    
+                    <div class="input-group">
+                        <label>Audio File (MP3 or WAV)</label>
+                        <div class="file-upload-area">
+                            <input type="file" id="audio_file" name="audio_file" accept=".mp3,.wav">
+                            <label for="audio_file" class="file-upload-label">
+                                📁 Click to select audio file or drag & drop
+                            </label>
+                            <div class="selected-file" id="selectedFile"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="create-button" id="createButton">
+                    🎬 Create Video
+                </button>
+            </form>
+
+            <div id="previewArea" class="preview-area">
+                <div id="loadingSpinner" class="loading-spinner" style="display: none;"></div>
+                <div id="loadingText" style="display: none;">
+                    <h3>Creating your video...</h3>
+                    <p>This may take a few moments</p>
+                </div>
+                <div id="videoResult" style="display: none;">
+                    <h3>✅ Video Generated Successfully!</h3>
+                    <video id="previewVideo" controls></video>
+                    <br>
+                    <a id="downloadButton" href="#" class="download-button" download>📥 Download Video</a>
+                </div>
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('videoForm');
+        const createButton = document.getElementById('createButton');
+        const previewArea = document.getElementById('previewArea');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const loadingText = document.getElementById('loadingText');
+        const videoResult = document.getElementById('videoResult');
+        const errorMessage = document.getElementById('errorMessage');
+        const audioFileInput = document.getElementById('audio_file');
+        const selectedFileDiv = document.getElementById('selectedFile');
+        
+        // Handle file selection display
+        audioFileInput.addEventListener('change', function() {
+            const fileName = this.files[0] ? this.files[0].name : '';
+            selectedFileDiv.textContent = fileName ? `Selected: ${fileName}` : '';
+        });
+
+        // Handle form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate at least one text field is filled
+            const textFields = ['top_headline', 'bar_header', 'body_line_1', 'body_line_2', 'body_line_3'];
+            const hasText = textFields.some(field => document.getElementById(field).value.trim());
+            
+            if (!hasText) {
+                showError('Please fill in at least one text field.');
+                return;
+            }
+            
+            // Show loading state
+            createButton.disabled = true;
+            createButton.textContent = '⏳ Creating Video...';
+            previewArea.classList.add('show');
+            loadingSpinner.style.display = 'block';
+            loadingText.style.display = 'block';
+            videoResult.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            try {
+                const formData = new FormData(form);
+                
+                const response = await fetch('/create-video', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showSuccess(result.url);
+                } else {
+                    showError(result.message || 'Video generation failed');
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+                console.error('Error:', error);
+            } finally {
+                // Reset button state
+                createButton.disabled = false;
+                createButton.textContent = '🎬 Create Video';
+                loadingSpinner.style.display = 'none';
+                loadingText.style.display = 'none';
+            }
+        });
+        
+        function showSuccess(videoUrl) {
+            const previewVideo = document.getElementById('previewVideo');
+            const downloadButton = document.getElementById('downloadButton');
+            
+            previewVideo.src = videoUrl;
+            downloadButton.href = videoUrl;
+            downloadButton.download = 'generated_video.mp4';
+            
+            videoResult.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+        
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            videoResult.style.display = 'none';
+        }
+
+        // Drag and drop functionality
+        const fileUploadArea = document.querySelector('.file-upload-area');
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            fileUploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            fileUploadArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            fileUploadArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            fileUploadArea.style.background = '#e8f4fd';
+        }
+        
+        function unhighlight() {
+            fileUploadArea.style.background = '#f8f9ff';
+        }
+        
+        fileUploadArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.type === 'audio/mpeg' || file.type === 'audio/wav' || file.name.match(/\.(mp3|wav)$/i)) {
+                    audioFileInput.files = files;
+                    selectedFileDiv.textContent = `Selected: ${file.name}`;
+                } else {
+                    showError('Please select a valid MP3 or WAV audio file.');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
