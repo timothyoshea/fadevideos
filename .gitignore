@@ -1,0 +1,22 @@
+# Claude Code
+.do.claude/logs/
+*.log
+
+# Dependencies
+node_modules/
+venv/
+env/
+__pycache__/
+target/
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
