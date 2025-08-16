@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Fade In Out - Quick-Cut Video Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Two-Column Layout Styles */
+        .two-column-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .left-column, .right-column {
+            flex: 1;
+        }
+
+        .preview-navigation {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .nav-btn {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #495057;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: #4facfe;
+            border-color: #4facfe;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .preview-counter {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px 30px;
+            position: relative;  /* Allow absolute positioning of child elements */
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .content-section {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Image Library Styles */
+        .image-source-selection {
+            margin-bottom: 20px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            margin: 0;
+        }
+
+        .image-upload-section, .image-library-section {
+            margin-top: 20px;
+        }
+
+        .image-library-section {
+            display: none;
+        }
+
+        .image-library-files {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+
+        .image-file-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .image-file-item:hover {
+            border-color: #4facfe;
+            transform: translateY(-2px);
+        }
+
+        .image-file-item.selected {
+            border-color: #4facfe;
+            background: rgba(79, 172, 254, 0.1);
+        }
+
+        .image-thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        .image-file-name {
+            font-size: 0.8rem;
+            text-align: center;
+            word-break: break-word;
+            margin-bottom: 3px;
+        }
+
+        .image-usage-count {
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        .library-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .library-empty {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        /* File Upload Styles */
+        .file-upload {
+            border: 2px dashed #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .file-upload:hover {
+            border-color: #4facfe;
+            background: rgba(79, 172, 254, 0.05);
+        }
+
+        .file-upload.dragover {
+            border-color: #4facfe;
+            background: rgba(79, 172, 254, 0.1);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Preview Styles */
+        .phone-preview {
+            width: 200px;
+            height: 500px;  /* Increased to accommodate white bar height */
+            background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            color: white;
+            font-size: 14px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-white-bar {
+            background: white;
+            color: black;
+            padding: 100px 8px 8px 8px;  /* 100px top padding to match video */
+            margin: 0;
+            font-weight: 600;
+            font-size: 36px;  /* Tripled to match video font size */
+            height: 420px;  /* Increased to match video bar height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;  /* Include padding in height calculation */
+        }
+
+        .preview-image {
+            background: #333;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 12px;
+            position: absolute;
+            top: 440px;  /* 420px bar + 20px padding */
+            left: 70px;   /* 70px padding (20px + 50px additional) */
+            right: 70px;  /* 70px padding (20px + 50px additional) */
+            bottom: 60px; /* Adjusted for larger container */
+        }
+
+        .preview-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Generate Section */
+        .generate-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .primary-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .primary-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+            padding: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .video-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .video-item video {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .video-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* Multi-image upload */
+        .multi-image-upload {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .image-upload-slot {
+            border: 2px dashed #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-upload-slot:hover {
+            border-color: #4facfe;
+            background: rgba(79, 172, 254, 0.05);
+        }
+
+        .image-upload-slot input[type="file"] {
+            display: none;
+        }
+
+        .selected-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .selected-image {
+            position: relative;
+        }
+
+        .selected-image img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Modal styles */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #e9ecef;
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .history-item-title {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .history-item-date {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .history-item-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .history-detail-group {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+
+        .history-detail-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .history-white-bar-texts {
+            margin-bottom: 5px;
+        }
+
+        .history-white-bar-text {
+            background: #f1f3f4;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin: 2px;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+
+        .history-images {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .history-image-thumbnail {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #e9ecef;
+        }
+
+        .history-image-item {
+            display: inline-block;
+            text-align: center;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .history-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .history-btn.load {
+            background: #4facfe;
+            color: white;
+        }
+
+        .history-btn.load:hover {
+            background: #3d8bfe;
+        }
+
+        .history-btn.delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .history-btn.delete:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1>🖼️ Image Fade In Out Generator</h1>
+                <p>Create videos with white bar text and smooth image fade effects</p>
+                <button type="button" class="btn-secondary" id="showHistoryBtn" style="position: absolute; top: 20px; right: 30px;">
+                    📚 History
+                </button>
+            </div>
+
+            <div class="content-section">
+                <form id="videoForm">
+                    <div class="two-column-container">
+                        <!-- Left Column: Inputs -->
+                        <div class="left-column">
+                            <!-- White Bar Texts Section -->
+                            <div class="section-title">📝 White Bar Texts (3 Variations)</div>
+                            
+                            <div class="form-group">
+                                <label for="white_bar_text_1" class="form-label">White Bar Text 1</label>
+                                <textarea id="white_bar_text_1" name="white_bar_text_1" class="form-textarea" 
+                                          placeholder="Enter first white bar text (multi-line supported)" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="white_bar_text_2" class="form-label">White Bar Text 2</label>
+                                <textarea id="white_bar_text_2" name="white_bar_text_2" class="form-textarea" 
+                                          placeholder="Enter second white bar text (multi-line supported)"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="white_bar_text_3" class="form-label">White Bar Text 3</label>
+                                <textarea id="white_bar_text_3" name="white_bar_text_3" class="form-textarea" 
+                                          placeholder="Enter third white bar text (multi-line supported)"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="line_spacing" class="form-label">Line Spacing</label>
+                                <input type="number" id="line_spacing" name="line_spacing" class="form-input" 
+                                       value="1.4" min="1.0" max="3.0" step="0.1" 
+                                       placeholder="Line spacing (default: 1.4)">
+                            </div>
+
+                            <!-- Image Selection Section -->
+                            <div class="section-title">🖼️ Image Selection</div>
+                            
+                            <div class="image-source-selection">
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="image_source_upload" name="image_source" value="upload" checked>
+                                        <label for="image_source_upload">Upload Images</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="image_source_library" name="image_source" value="library">
+                                        <label for="image_source_library">Use Library</label>
+                                    </div>
+                                </div>
+
+                                <!-- Upload Section -->
+                                <div class="image-upload-section" id="imageUploadSection">
+                                    <div class="multi-image-upload">
+                                        <div class="image-upload-slot" onclick="document.getElementById('image_file_1').click()">
+                                            <input type="file" id="image_file_1" name="image_file_1" accept="image/*">
+                                            <div class="upload-icon">📁</div>
+                                            <div class="upload-text">Image 1</div>
+                                            <div class="upload-hint">Click to upload</div>
+                                        </div>
+                                        <div class="image-upload-slot" onclick="document.getElementById('image_file_2').click()">
+                                            <input type="file" id="image_file_2" name="image_file_2" accept="image/*">
+                                            <div class="upload-icon">📁</div>
+                                            <div class="upload-text">Image 2</div>
+                                            <div class="upload-hint">Click to upload</div>
+                                        </div>
+                                        <div class="image-upload-slot" onclick="document.getElementById('image_file_3').click()">
+                                            <input type="file" id="image_file_3" name="image_file_3" accept="image/*">
+                                            <div class="upload-icon">📁</div>
+                                            <div class="upload-text">Image 3</div>
+                                            <div class="upload-hint">Click to upload</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="selected-images" id="selectedImages"></div>
+                                    
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="save_to_library" name="save_to_library">
+                                        <label for="save_to_library">Save uploaded images to library</label>
+                                    </div>
+                                </div>
+
+                                <!-- Library Section -->
+                                <div class="image-library-section" id="imageLibrarySection">
+                                    <div class="library-actions">
+                                        <button type="button" class="btn-secondary" onclick="refreshImageLibrary()">🔄 Refresh</button>
+                                        <button type="button" class="btn-secondary" onclick="showImageUploadModal()">➕ Add Images</button>
+                                    </div>
+                                    
+                                    <div class="image-library-files" id="imageLibraryFiles">
+                                        <div class="library-empty">Loading image library...</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Audio Section -->
+                            <div class="section-title">🎵 Audio Selection</div>
+                            
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="audio_source_upload" name="audio_source" value="upload" checked>
+                                    <label for="audio_source_upload">📁 Upload new file</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="audio_source_library" name="audio_source" value="library">
+                                    <label for="audio_source_library">📚 Select from library</label>
+                                </div>
+                            </div>
+
+                            <!-- Upload Section -->
+                            <div id="uploadSection" style="margin-bottom: 20px;">
+                                <div class="form-group">
+                                    <label>Audio File (MP3 or WAV)</label>
+                                    <div class="file-upload" onclick="document.getElementById('audio_file').click();" style="margin-bottom: 15px;">
+                                        <input type="file" id="audio_file" name="audio_file" accept="audio/mp3,audio/wav,.mp3,.wav" style="display: none;">
+                                        <div class="upload-text">
+                                            📁 Click to select audio file or drag & drop
+                                        </div>
+                                        <div class="selected-file" id="selectedFile"></div>
+                                    </div>
+                                    
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="saveToLibrary" style="margin: 0;">
+                                        <label for="saveToLibrary" style="margin-left: 8px; cursor: pointer;">
+                                            📤 Save this file to audio library for future use
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Library Selection Section -->
+                            <div id="librarySection" style="display: none; margin-bottom: 20px;">
+                                <div class="form-group">
+                                    <label for="library_audio_select">Select Audio from Library</label>
+                                    <select id="library_audio_select" name="library_audio_id" class="form-select" style="margin-bottom: 15px;">
+                                        <option value="">Loading library...</option>
+                                    </select>
+                                    <div id="libraryEmpty" style="display: none; font-style: italic; color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                                        No audio files in library yet. Upload some files first!
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>📚 Library Management</label>
+                                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+                                        <button type="button" id="refreshLibrary" class="btn-secondary">
+                                            🔄 Refresh
+                                        </button>
+                                        <button type="button" id="uploadToLibrary" class="btn-secondary">
+                                            📤 Upload to Library
+                                        </button>
+                                        <button type="button" id="deleteFromLibrary" class="btn-secondary" disabled>
+                                            🗑️ Delete Selected
+                                        </button>
+                                    </div>
+                                    <div id="libraryFileInfo" style="font-size: 0.85rem; color: #666; padding: 10px; background: #f8f9fa; border-radius: 6px; min-height: 20px;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Font Selection -->
+                            <div class="form-group">
+                                <label for="font" class="form-label">Font Style</label>
+                                <select id="font" name="font" class="form-select">
+                                    <option value="Arial">Arial</option>
+                                    <option value="Helvetica">Helvetica</option>
+                                    <option value="Montserrat">Montserrat</option>
+                                    <option value="Lato">Lato</option>
+                                    <option value="Roboto">Roboto</option>
+                                    <option value="Oswald">Oswald</option>
+                                    <option value="Open Sans">Open Sans</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Preview -->
+                        <div class="right-column">
+                            <div class="section-title">📱 Live Preview</div>
+                            
+                            <div class="phone-preview" id="phonePreview">
+                                <div class="preview-white-bar" id="previewWhiteBar">White Bar Text</div>
+                                <div class="preview-image" id="previewImage">
+                                    <span>Image will appear here</span>
+                                </div>
+                            </div>
+
+                            <div class="preview-navigation" id="previewNavigation">
+                                <button type="button" class="nav-btn" id="prevBtn" onclick="showPreviousPreview()">←</button>
+                                <span class="preview-counter" id="previewCounter">1 / 1</span>
+                                <button type="button" class="nav-btn" id="nextBtn" onclick="showNextPreview()">→</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Generate Section -->
+            <div class="generate-section">
+                <div class="error-message" id="errorMessage"></div>
+                
+                <button type="button" class="primary-button" id="generateBtn" onclick="generateVideos()">
+                    🎬 Generate Videos
+                </button>
+                
+                <div class="loading" id="loadingSection">
+                    <div class="spinner"></div>
+                    <p>Generating your videos... This may take a few minutes.</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <h3>✅ Your Generated Videos</h3>
+                <div class="video-grid" id="videoGrid"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('resultsSection').style.display='none'">
+                        🔄 Generate More Videos
+                    </button>
+                    <a href="/" class="btn-secondary" style="margin-left: 10px;">🏠 Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal" style="display: none;">
+        <div class="modal-content" style="background: white; border-radius: 15px; max-width: 800px; margin: 50px auto; padding: 0; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+            <div class="modal-header" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 20px 30px; border-radius: 15px 15px 0 0;">
+                <h2>📚 Image Fade In Out History</h2>
+                <span class="close-modal" id="closeHistoryModal" style="float: right; font-size: 28px; cursor: pointer;">&times;</span>
+            </div>
+            <div class="modal-body" style="padding: 30px;">
+                <div class="history-search" style="margin-bottom: 20px;">
+                    <input type="text" id="historySearch" placeholder="Search history by white bar text..." style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px;">
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty" id="historyEmpty">
+                        No generation history yet. Create your first videos to see them here!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Upload Modal -->
+    <div id="imageUploadModal" class="modal" style="display: none;">
+        <div class="modal-content" style="background: white; border-radius: 15px; max-width: 600px; margin: 50px auto; padding: 0; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+            <div class="modal-header" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 20px 30px; border-radius: 15px 15px 0 0;">
+                <h2>🖼️ Add Images to Library</h2>
+                <span class="close-modal" id="closeImageUploadModal" style="float: right; font-size: 28px; cursor: pointer;">&times;</span>
+            </div>
+            <div class="modal-body" style="padding: 30px;">
+                <div class="upload-area" style="border: 2px dashed #4facfe; border-radius: 10px; padding: 40px; text-align: center; margin-bottom: 20px;">
+                    <input type="file" id="libraryImageInput" multiple accept="image/*" style="display: none;">
+                    <div onclick="document.getElementById('libraryImageInput').click()" style="cursor: pointer;">
+                        <div style="font-size: 48px; color: #4facfe; margin-bottom: 10px;">📁</div>
+                        <h3 style="color: #4facfe; margin-bottom: 10px;">Click to Upload Images</h3>
+                        <p style="color: #666;">or drag and drop files here</p>
+                        <p style="color: #999; font-size: 14px; margin-top: 10px;">Supports: JPG, PNG, GIF</p>
+                    </div>
+                </div>
+                <div id="uploadProgress" style="display: none; margin-bottom: 20px;">
+                    <div style="background: #f8f9fa; border-radius: 10px; overflow: hidden;">
+                        <div id="progressBar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 8px; width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                    <p id="uploadStatus" style="margin-top: 10px; color: #666; text-align: center;">Uploading...</p>
+                </div>
+                <div class="modal-actions" style="text-align: right; border-top: 1px solid #e9ecef; padding-top: 20px;">
+                    <button type="button" id="cancelUpload" class="btn-secondary" style="margin-right: 10px;">Cancel</button>
+                    <button type="button" id="uploadImages" class="primary-button" disabled>Upload to Library</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPreviewIndex = 0;
+        let previewCombinations = [];
+        let selectedImages = [];
+        let selectedAudio = null;
+
+        // Image source toggle
+        document.querySelectorAll('input[name="image_source"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const uploadSection = document.getElementById('imageUploadSection');
+                const librarySection = document.getElementById('imageLibrarySection');
+                
+                if (this.value === 'upload') {
+                    uploadSection.style.display = 'block';
+                    librarySection.style.display = 'none';
+                } else {
+                    uploadSection.style.display = 'none';
+                    librarySection.style.display = 'block';
+                    loadImageLibrary();
+                }
+                updatePreview();
+            });
+        });
+
+        // Audio source toggle
+        document.querySelectorAll('input[name="audio_source"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const uploadSection = document.getElementById('uploadSection');
+                const librarySection = document.getElementById('librarySection');
+                
+                if (this.value === 'upload') {
+                    uploadSection.style.display = 'block';
+                    librarySection.style.display = 'none';
+                } else {
+                    uploadSection.style.display = 'none';
+                    librarySection.style.display = 'block';
+                    loadAudioLibrary();
+                }
+            });
+        });
+
+        // Image file handling
+        ['image_file_1', 'image_file_2', 'image_file_3'].forEach(inputId => {
+            document.getElementById(inputId).addEventListener('change', function(e) {
+                if (e.target.files[0]) {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        updateSelectedImages();
+                        updatePreview();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        // White bar text inputs - handled in addPreviewListeners() to avoid duplicates
+
+        function updateSelectedImages() {
+            const container = document.getElementById('selectedImages');
+            container.innerHTML = '';
+            selectedImages = [];
+
+            ['image_file_1', 'image_file_2', 'image_file_3'].forEach((inputId, index) => {
+                const input = document.getElementById(inputId);
+                if (input.files[0]) {
+                    const file = input.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        selectedImages[index] = e.target.result;
+                        
+                        const imageDiv = document.createElement('div');
+                        imageDiv.className = 'selected-image';
+                        imageDiv.innerHTML = `
+                            <img src="${e.target.result}" alt="Selected image ${index + 1}">
+                            <button type="button" class="remove-image" onclick="removeImage(${index})">×</button>
+                        `;
+                        container.appendChild(imageDiv);
+                        
+                        updatePreview();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function removeImage(index) {
+            const inputId = `image_file_${index + 1}`;
+            document.getElementById(inputId).value = '';
+            updateSelectedImages();
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const whiteBarTexts = [
+                document.getElementById('white_bar_text_1').value || 'White Bar Text 1',
+                document.getElementById('white_bar_text_2').value || 'White Bar Text 2',
+                document.getElementById('white_bar_text_3').value || 'White Bar Text 3'
+            ].filter(text => text.trim());
+
+            const imageSource = document.querySelector('input[name="image_source"]:checked').value;
+            let images = [];
+
+            if (imageSource === 'upload') {
+                images = selectedImages.filter(img => img);
+            } else {
+                // Get selected library images
+                const selectedLibraryImages = document.querySelectorAll('.image-file-item.selected');
+                images = Array.from(selectedLibraryImages).map(item => item.querySelector('.image-thumbnail').src);
+            }
+
+            // Generate combinations
+            previewCombinations = [];
+            whiteBarTexts.forEach(text => {
+                images.forEach((image, imgIndex) => {
+                    previewCombinations.push({
+                        whiteBarText: text,
+                        image: image,
+                        imageIndex: imgIndex + 1
+                    });
+                });
+            });
+
+            if (previewCombinations.length === 0) {
+                previewCombinations.push({
+                    whiteBarText: whiteBarTexts[0] || 'White Bar Text',
+                    image: null,
+                    imageIndex: 1
+                });
+            }
+
+            // Reset preview index if needed
+            if (currentPreviewIndex >= previewCombinations.length) {
+                currentPreviewIndex = 0;
+            }
+
+            displayPreviewCombination();
+        }
+
+        function displayPreviewCombination() {
+            if (previewCombinations.length === 0) return;
+
+            const combination = previewCombinations[currentPreviewIndex];
+            
+            // Update white bar text with line breaks and line spacing
+            const whiteBarElement = document.getElementById('previewWhiteBar');
+            const lineSpacing = document.getElementById('line_spacing').value || '1.4';
+            whiteBarElement.innerHTML = combination.whiteBarText.replace(/\n/g, '<br>');
+            whiteBarElement.style.lineHeight = lineSpacing;
+            
+            // Update image
+            const previewImage = document.getElementById('previewImage');
+            if (combination.image) {
+                previewImage.innerHTML = `<img src="${combination.image}" alt="Preview image">`;
+            } else {
+                previewImage.innerHTML = '<span>Image will appear here</span>';
+            }
+
+            // Update navigation
+            const navigation = document.getElementById('previewNavigation');
+            const counter = document.getElementById('previewCounter');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (previewCombinations.length > 1) {
+                navigation.style.display = 'flex';
+                counter.textContent = `${currentPreviewIndex + 1} / ${previewCombinations.length}`;
+                prevBtn.disabled = currentPreviewIndex === 0;
+                nextBtn.disabled = currentPreviewIndex === previewCombinations.length - 1;
+            } else {
+                navigation.style.display = 'none';
+            }
+        }
+
+        function showPreviousPreview() {
+            if (currentPreviewIndex > 0) {
+                currentPreviewIndex--;
+                displayPreviewCombination();
+            }
+        }
+
+        function showNextPreview() {
+            if (currentPreviewIndex < previewCombinations.length - 1) {
+                currentPreviewIndex++;
+                displayPreviewCombination();
+            }
+        }
+
+        // Image Library Functions
+        function loadImageLibrary() {
+            fetch('/api/image-library')
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('imageLibraryFiles');
+                    
+                    if (data.status === 'success' && data.library_files.length > 0) {
+                        container.innerHTML = data.library_files.map(file => `
+                            <div class="image-file-item" data-image-id="${file.id}" onclick="toggleImageSelection('${file.id}', this)">
+                                <img src="/api/image-library/${file.id}/download?thumbnail=true" alt="${file.original_name}" class="image-thumbnail">
+                                <div class="image-file-name">${file.original_name}</div>
+                                <div class="image-usage-count">Used: ${file.used_count} times</div>
+                            </div>
+                        `).join('');
+                    } else {
+                        container.innerHTML = '<div class="library-empty">No images in library yet. Upload some images first!</div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading image library:', error);
+                    document.getElementById('imageLibraryFiles').innerHTML = '<div class="library-empty">Error loading image library</div>';
+                });
+        }
+
+        function toggleImageSelection(imageId, element) {
+            const selectedImages = document.querySelectorAll('.image-file-item.selected');
+            
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+            } else {
+                if (selectedImages.length < 3) {
+                    element.classList.add('selected');
+                } else {
+                    alert('You can select up to 3 images maximum.');
+                    return;
+                }
+            }
+            
+            updatePreview();
+        }
+
+        function refreshImageLibrary() {
+            loadImageLibrary();
+        }
+
+        // Toggle between image upload and library sections
+        function toggleImageSource() {
+            const uploadSection = document.getElementById('imageUploadSection');
+            const librarySection = document.getElementById('imageLibrarySection');
+            const selectedRadio = document.querySelector('input[name="image_source"]:checked');
+            
+            if (selectedRadio && selectedRadio.value === 'upload') {
+                uploadSection.style.display = 'block';
+                librarySection.style.display = 'none';
+            } else {
+                uploadSection.style.display = 'none';
+                librarySection.style.display = 'block';
+                loadImageLibrary();
+            }
+            updatePreview();
+        }
+
+        // Image Upload Modal Functions
+        function showImageUploadModal() {
+            document.getElementById('imageUploadModal').style.display = 'block';
+            document.getElementById('libraryImageInput').value = '';
+            document.getElementById('uploadImages').disabled = true;
+            document.getElementById('uploadProgress').style.display = 'none';
+        }
+
+        // Close modal handlers
+        document.getElementById('closeImageUploadModal').addEventListener('click', function() {
+            document.getElementById('imageUploadModal').style.display = 'none';
+        });
+
+        document.getElementById('cancelUpload').addEventListener('click', function() {
+            document.getElementById('imageUploadModal').style.display = 'none';
+        });
+
+        // File input handler
+        document.getElementById('libraryImageInput').addEventListener('change', function() {
+            const files = this.files;
+            document.getElementById('uploadImages').disabled = files.length === 0;
+        });
+
+        // Upload images to library
+        document.getElementById('uploadImages').addEventListener('click', async function() {
+            const files = document.getElementById('libraryImageInput').files;
+            if (files.length === 0) return;
+
+            const uploadProgress = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('progressBar');
+            const uploadStatus = document.getElementById('uploadStatus');
+            
+            uploadProgress.style.display = 'block';
+            this.disabled = true;
+
+            let successCount = 0;
+            let totalFiles = files.length;
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const formData = new FormData();
+                formData.append('image_file', file);
+
+                try {
+                    uploadStatus.textContent = `Uploading ${file.name}... (${i + 1}/${totalFiles})`;
+                    
+                    const response = await fetch('/api/image-library', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+                    
+                    if (result.status === 'success') {
+                        successCount++;
+                    }
+                    
+                    const progress = ((i + 1) / totalFiles) * 100;
+                    progressBar.style.width = progress + '%';
+                    
+                } catch (error) {
+                    console.error('Upload failed for', file.name, error);
+                }
+            }
+
+            uploadStatus.textContent = `Upload complete! ${successCount}/${totalFiles} images added to library.`;
+            
+            setTimeout(() => {
+                document.getElementById('imageUploadModal').style.display = 'none';
+                refreshImageLibrary(); // Refresh the library display
+            }, 2000);
+        });
+
+        // Audio file selection handling
+        const audioFileInput = document.getElementById('audio_file');
+        const selectedFileDiv = document.getElementById('selectedFile');
+        
+        audioFileInput.addEventListener('change', function() {
+            const fileName = this.files[0] ? this.files[0].name : '';
+            selectedFileDiv.textContent = fileName ? `Selected: ${fileName}` : '';
+        });
+
+        // Audio Library Functions
+        function loadAudioLibrary() {
+            fetch('/api/audio-library')
+                .then(response => response.json())
+                .then(data => {
+                    const selectElement = document.getElementById('library_audio_select');
+                    const emptyDiv = document.getElementById('libraryEmpty');
+                    const fileInfo = document.getElementById('libraryFileInfo');
+                    
+                    selectElement.innerHTML = '<option value="">Choose an audio file...</option>';
+                    
+                    if (data.status === 'success' && data.library_files.length > 0) {
+                        emptyDiv.style.display = 'none';
+                        selectElement.style.display = 'block';
+                        
+                        data.library_files.forEach(file => {
+                            const option = document.createElement('option');
+                            option.value = file.id;
+                            option.textContent = `${file.original_name} (Used: ${file.used_count} times)`;
+                            selectElement.appendChild(option);
+                        });
+                    } else {
+                        emptyDiv.style.display = 'block';
+                        selectElement.style.display = 'none';
+                    }
+                    
+                    // Update file info when selection changes
+                    selectElement.addEventListener('change', function() {
+                        const selectedId = this.value;
+                        if (selectedId) {
+                            const selectedFile = data.library_files.find(f => f.id === selectedId);
+                            if (selectedFile) {
+                                fileInfo.innerHTML = `
+                                    <strong>${selectedFile.original_name}</strong><br>
+                                    Size: ${(selectedFile.file_size / 1024 / 1024).toFixed(2)} MB<br>
+                                    Uploaded: ${new Date(selectedFile.upload_date).toLocaleDateString()}<br>
+                                    Used: ${selectedFile.used_count} times
+                                `;
+                                document.getElementById('deleteFromLibrary').disabled = false;
+                            }
+                        } else {
+                            fileInfo.innerHTML = '';
+                            document.getElementById('deleteFromLibrary').disabled = true;
+                        }
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading audio library:', error);
+                    const selectElement = document.getElementById('library_audio_select');
+                    selectElement.innerHTML = '<option value="">Error loading library</option>';
+                });
+        }
+
+        // Library management buttons
+        document.getElementById('refreshLibrary').addEventListener('click', loadAudioLibrary);
+        
+        document.getElementById('deleteFromLibrary').addEventListener('click', function() {
+            const selectedId = document.getElementById('library_audio_select').value;
+            if (!selectedId) return;
+            
+            if (confirm('Are you sure you want to delete this audio file from the library?')) {
+                fetch(`/api/audio-library/${selectedId}`, { method: 'DELETE' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            loadAudioLibrary();
+                        } else {
+                            alert('Failed to delete audio file: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error deleting audio:', error);
+                        alert('Error deleting audio file');
+                    });
+            }
+        });
+
+        // Generate Videos
+        function generateVideos() {
+            const formData = new FormData();
+            
+            // Add white bar texts
+            ['white_bar_text_1', 'white_bar_text_2', 'white_bar_text_3'].forEach(id => {
+                const value = document.getElementById(id).value;
+                if (value.trim()) {
+                    formData.append(id, value);
+                }
+            });
+
+            // Add font
+            formData.append('font', document.getElementById('font').value);
+
+            // Add image source and images
+            const imageSource = document.querySelector('input[name="image_source"]:checked').value;
+            formData.append('image_source', imageSource);
+
+            if (imageSource === 'upload') {
+                // Add uploaded images
+                ['image_file_1', 'image_file_2', 'image_file_3'].forEach(id => {
+                    const input = document.getElementById(id);
+                    if (input.files[0]) {
+                        formData.append(id, input.files[0]);
+                    }
+                });
+
+                // Add save to library flag
+                if (document.getElementById('save_to_library').checked) {
+                    formData.append('save_to_library', 'on');
+                }
+            } else {
+                // Add selected library images
+                const selectedImages = document.querySelectorAll('.image-file-item.selected');
+                selectedImages.forEach((item, index) => {
+                    const imageId = item.onclick.toString().match(/'([^']+)'/)[1];
+                    formData.append(`selected_image_${index + 1}`, imageId);
+                });
+            }
+
+            // Add line spacing
+            formData.append('line_spacing', document.getElementById('line_spacing').value);
+
+            // Add audio source and audio
+            const audioSource = document.querySelector('input[name="audio_source"]:checked').value;
+            formData.append('audio_source', audioSource);
+
+            if (audioSource === 'upload') {
+                const audioFile = document.getElementById('audio_file').files[0];
+                if (audioFile) {
+                    formData.append('audio_file', audioFile);
+                }
+
+                if (document.getElementById('saveToLibrary').checked) {
+                    formData.append('save_audio_to_library', 'on');
+                }
+            } else {
+                const selectedAudio = document.getElementById('library_audio_select').value;
+                if (selectedAudio) {
+                    formData.append('library_audio_id', selectedAudio);
+                }
+            }
+
+            // Show loading
+            document.getElementById('generateBtn').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+
+            // Make request
+            fetch('/create-videos-image-fade-in-out', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('loadingSection').style.display = 'none';
+                
+                if (data.status === 'success') {
+                    displayResults(data.videos);
+                } else {
+                    showError(data.message);
+                }
+            })
+            .catch(error => {
+                document.getElementById('loadingSection').style.display = 'none';
+                showError('Network error. Please try again.');
+                console.error('Error:', error);
+            });
+        }
+
+        function displayResults(videos) {
+            const videoGrid = document.getElementById('videoGrid');
+            videoGrid.innerHTML = videos.map(video => `
+                <div class="video-item">
+                    <video controls>
+                        <source src="${video.url}" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <strong>Text:</strong> ${video.white_bar_text}<br>
+                        <strong>Image:</strong> #${video.image_index}
+                    </div>
+                    <a href="${video.url}" download="${video.filename}" class="download-btn">Download</a>
+                </div>
+            `).join('');
+            
+            // Show results on same page - just scroll to results
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            
+            // Reset the form for next generation
+            document.getElementById('generateBtn').style.display = 'block';
+            document.getElementById('generateBtn').textContent = '🎬 Generate More Videos';
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            document.getElementById('generateBtn').style.display = 'block';
+        }
+
+        // History functionality
+        let allHistory = [];
+
+        document.getElementById('showHistoryBtn').addEventListener('click', function() {
+            document.getElementById('historyModal').style.display = 'block';
+            loadHistory();
+        });
+
+        document.getElementById('closeHistoryModal').addEventListener('click', function() {
+            document.getElementById('historyModal').style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('historyModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        async function loadHistory() {
+            try {
+                const response = await fetch('/api/history');
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Filter only image-fade-in-out format history
+                    allHistory = result.history.filter(entry => entry.format === 'image-fade-in-out');
+                    displayHistory(allHistory);
+                } else {
+                    console.error('Failed to load history:', result.message);
+                }
+            } catch (error) {
+                console.error('Error loading history:', error);
+            }
+        }
+
+        function displayHistory(history) {
+            const historyList = document.getElementById('historyList');
+            const historyEmpty = document.getElementById('historyEmpty');
+            
+            if (history.length === 0) {
+                historyEmpty.style.display = 'block';
+                historyList.innerHTML = '<div class="history-empty">No Image Fade In Out history yet. Create your first videos to see them here!</div>';
+                return;
+            }
+
+            historyEmpty.style.display = 'none';
+            
+            historyList.innerHTML = history.map(entry => {
+                const date = new Date(entry.timestamp).toLocaleDateString();
+                const whiteBarTexts = entry.white_bar_texts || [];
+                const imageCount = entry.selected_image_ids ? entry.selected_image_ids.length : 0;
+                
+                return `
+                    <div class="history-item">
+                        <div class="history-item-header">
+                            <div class="history-item-title">
+                                Generated ${entry.videos_generated || 0} videos
+                            </div>
+                            <div class="history-item-date">${date}</div>
+                        </div>
+                        
+                        <div class="history-item-details">
+                            <div class="history-detail-group">
+                                <div class="history-detail-label">White Bar Texts</div>
+                                <div class="history-white-bar-texts">
+                                    ${whiteBarTexts.map(text => `<span class="history-white-bar-text">${text}</span>`).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="history-detail-group">
+                                <div class="history-detail-label">Images Used (${imageCount})</div>
+                                <div class="history-images">
+                                    ${entry.image_references ? entry.image_references.map(img => `
+                                        <div class="history-image-item">
+                                            <img src="${img.thumbnail_url}" alt="${img.original_name}" 
+                                                 style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; margin-right: 10px; margin-bottom: 5px; border: 2px solid #e9ecef;"
+                                                 onerror="this.style.display='none'; this.nextElementSibling.style.color='#999'; this.nextElementSibling.innerHTML='🖼️ ${img.original_name}<br><small>(Image not found)</small>';">
+                                            <div style="font-size: 12px; color: #666; max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${img.original_name}</div>
+                                        </div>
+                                    `).join('') : '<div style="color: #999;">No image previews available</div>'}
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <div>Font: ${entry.font || 'Arial'}</div>
+                                    <div>Line Spacing: ${entry.line_spacing || '1.4'}</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="history-actions">
+                            <button class="history-btn load" onclick="loadFromHistory('${entry.id}')">
+                                🔄 Load Settings
+                            </button>
+                            <button class="history-btn delete" onclick="deleteFromHistory('${entry.id}')">
+                                🗑️ Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadFromHistory(historyId) {
+            const entry = allHistory.find(h => h.id === historyId);
+            if (!entry) return;
+
+            // Load white bar texts
+            if (entry.white_bar_texts) {
+                entry.white_bar_texts.forEach((text, index) => {
+                    const textareaId = `white_bar_text_${index + 1}`;
+                    const textarea = document.getElementById(textareaId);
+                    if (textarea) {
+                        textarea.value = text;
+                    }
+                });
+            }
+
+            // Load font
+            if (entry.font) {
+                document.getElementById('font').value = entry.font;
+            }
+
+            // Load line spacing
+            if (entry.line_spacing) {
+                document.getElementById('line_spacing').value = entry.line_spacing;
+            }
+
+            // Load images if available in library
+            if (entry.image_references && entry.image_references.length > 0) {
+                // Switch to library mode
+                document.getElementById('image_source_library').checked = true;
+                // Trigger change event to show library section
+                document.getElementById('image_source_library').dispatchEvent(new Event('change'));
+                
+                // Wait for library to load, then select images
+                setTimeout(() => {
+                    entry.image_references.forEach((imgRef, index) => {
+                        if (imgRef.source === 'library' && index < 3) {
+                            // Find and select the image in the library
+                            const libraryImage = document.querySelector(`[data-image-id="${imgRef.image_id}"]`);
+                            if (libraryImage) {
+                                libraryImage.click(); // This will select the image
+                            }
+                        }
+                    });
+                    updatePreview();
+                }, 1000);
+                
+                // Close modal
+                document.getElementById('historyModal').style.display = 'none';
+                
+                alert(`Settings loaded from history! ${entry.image_references.length} library images restored.`);
+            } else if (entry.selected_image_ids && entry.selected_image_ids.length > 0) {
+                // Switch to library mode and attempt to select by IDs
+                document.getElementById('image_source_library').checked = true;
+                // Trigger change event to show library section
+                document.getElementById('image_source_library').dispatchEvent(new Event('change'));
+                
+                setTimeout(() => {
+                    entry.selected_image_ids.forEach((imageId, index) => {
+                        if (index < 3) {
+                            const libraryImage = document.querySelector(`[data-image-id="${imageId}"]`);
+                            if (libraryImage) {
+                                libraryImage.click();
+                            }
+                        }
+                    });
+                    updatePreview();
+                }, 1000);
+                
+                document.getElementById('historyModal').style.display = 'none';
+                alert(`Settings loaded from history! Attempted to restore ${entry.selected_image_ids.length} library images.`);
+            } else {
+                // No images to restore
+                document.getElementById('historyModal').style.display = 'none';
+                updatePreview();
+                alert('Settings loaded from history! Note: No images were saved with this entry - please select new images.');
+            }
+        }
+
+        async function deleteFromHistory(historyId) {
+            if (!confirm('Are you sure you want to delete this history entry?')) return;
+
+            try {
+                const response = await fetch(`/api/history/${historyId}`, { method: 'DELETE' });
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    loadHistory(); // Reload history
+                } else {
+                    alert('Failed to delete history entry: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error deleting history:', error);
+                alert('Error deleting history entry');
+            }
+        }
+
+        // History search functionality
+        document.getElementById('historySearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            if (searchTerm === '') {
+                displayHistory(allHistory);
+            } else {
+                const filtered = allHistory.filter(entry => 
+                    entry.white_bar_texts && entry.white_bar_texts.some(text => 
+                        text.toLowerCase().includes(searchTerm)
+                    )
+                );
+                displayHistory(filtered);
+            }
+        });
+
+        // Add event listeners for real-time preview updates
+        function addPreviewListeners() {
+            // Add listeners to all white bar text inputs
+            for (let i = 1; i <= 3; i++) {
+                const textarea = document.getElementById(`white_bar_text_${i}`);
+                if (textarea) {
+                    textarea.addEventListener('input', updatePreview);
+                    textarea.addEventListener('change', updatePreview);
+                }
+            }
+            
+            // Add listener for line spacing
+            const lineSpacingInput = document.getElementById('line_spacing');
+            if (lineSpacingInput) {
+                lineSpacingInput.addEventListener('input', updatePreview);
+                lineSpacingInput.addEventListener('change', updatePreview);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            addPreviewListeners();
+            updatePreview();
+        });
+    </script>
+</body>
+</html>
