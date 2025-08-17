@@ -1197,7 +1197,8 @@ def generate_video_background_video_safe_area(text_overlay, background_video_pat
                             stroke_color='black',
                             stroke_width=2,
                             bold=True,
-                            opacity=1.0
+                            opacity=1.0,
+                            keep_transparency=True
                         )
                         
                         # Check if text fits within safe area
@@ -1224,7 +1225,7 @@ def generate_video_background_video_safe_area(text_overlay, background_video_pat
                 max_lines=2
             )
             
-            # Create the final text clip with optimal size
+            # Create the final text clip with optimal size and transparent background
             text_clip = create_ultra_crisp_text_pil(
                 text=text_overlay,
                 fontsize=optimal_font_size,
@@ -1234,7 +1235,8 @@ def generate_video_background_video_safe_area(text_overlay, background_video_pat
                 stroke_color='black',
                 stroke_width=2,
                 bold=True,
-                opacity=1.0
+                opacity=1.0,
+                keep_transparency=True  # Ensure transparency is preserved
             )
             
             # Position text in center of safe area
@@ -1255,8 +1257,8 @@ def generate_video_background_video_safe_area(text_overlay, background_video_pat
             
             clips.append(text_clip)
         
-        # Compose final video
-        final_video = CompositeVideoClip(clips)
+        # Compose final video with transparent overlay support
+        final_video = CompositeVideoClip(clips, use_bgclip=True)
         
         # Add audio if provided
         if audio_path and os.path.exists(audio_path):
