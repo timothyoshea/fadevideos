@@ -27,14 +27,18 @@ AUDIO_LIBRARY_FOLDER = 'audio_library'
 AUDIO_METADATA_FILE = os.path.join(AUDIO_LIBRARY_FOLDER, 'metadata.json')
 IMAGE_LIBRARY_FOLDER = 'image_library'
 IMAGE_METADATA_FILE = os.path.join(IMAGE_LIBRARY_FOLDER, 'metadata.json')
+VIDEO_LIBRARY_FOLDER = 'video_library'
+VIDEO_METADATA_FILE = os.path.join(VIDEO_LIBRARY_FOLDER, 'metadata.json')
 ALLOWED_EXTENSIONS = {'mp3', 'wav'}
 ALLOWED_IMAGE_EXTENSIONS = {'jpg', 'jpeg', 'png', 'gif', 'webp'}
+ALLOWED_VIDEO_EXTENSIONS = {'mp4', 'mov', 'avi', 'mkv', 'webm'}
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(STATIC_FOLDER, exist_ok=True)
 os.makedirs(HISTORY_FOLDER, exist_ok=True)
 os.makedirs(AUDIO_LIBRARY_FOLDER, exist_ok=True)
 os.makedirs(IMAGE_LIBRARY_FOLDER, exist_ok=True)
+os.makedirs(VIDEO_LIBRARY_FOLDER, exist_ok=True)
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -1137,7 +1141,8 @@ def generate_video_background_video_safe_area(text_overlay, background_video_pat
         # Load and prepare background video
         if background_video_path and os.path.exists(background_video_path):
             try:
-                background_video = VideoFileClip(background_video_path)
+                # Remove audio from background video to ensure only MP3 overlay plays
+                background_video = VideoFileClip(background_video_path).without_audio()
                 
                 # Resize background video to fit screen while maintaining aspect ratio
                 # Scale to cover entire screen (crop if necessary)
@@ -1273,6 +1278,7 @@ def generate_video_background_video_safe_area(text_overlay, background_video_pat
                 
                 audio = audio.set_start(5.7)
                 final_video = final_video.set_audio(audio)
+                final_video = final_video.set_duration(6.0)  # Ensure 6-second total duration
                 
             except Exception as audio_error:
                 logger.warning(f"Could not add audio: {audio_error}")
