@@ -1025,12 +1025,12 @@ def generate_video_image_fade_in_out(white_bar_text, image_path, font, audio_pat
                 x_pos = (width - new_width) // 2  # Center horizontally
                 y_pos = bar_y_position + bar_height + padding_vertical  # Start below bar with vertical padding
                 
-                # Apply fade in/out animation: fade in (3s) + fade out (3s) = 6s total
+                # Apply fade in/out animation: fade in (2.1s) + fade out (2.1s) = 4.2s total fade, 1.8s full visibility
                 image_clip = (image_clip
                              .set_position((x_pos, y_pos))
                              .set_duration(6.0)  # 6 seconds total
-                             .crossfadein(3.0)   # Fade in for 3 seconds
-                             .crossfadeout(3.0)) # Fade out for 3 seconds
+                             .crossfadein(2.1)   # Fade in for 2.1 seconds (30% faster)
+                             .crossfadeout(2.1)) # Fade out for 2.1 seconds (30% faster)
                 
                 clips.append(image_clip)
                 
