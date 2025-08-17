@@ -1,0 +1,28 @@
+{
+  "headlines": [
+    "1"
+  ],
+  "bar_headers": [
+    "Water sets you free"
+  ],
+  "body_lines": [
+    "Drinking lots of water",
+    "help you avoid ",
+    "other peoples drama",
+    "as you're always peeing"
+  ],
+  "font": "Arial",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "1",
+      "bar_header": "Water sets you free",
+      "filename": "video_96e2f2c6.mp4",
+      "url": "/static/video_96e2f2c6.mp4"
+    }
+  ],
+  "id": "gen_20250817_094502_55a78222",
+  "timestamp": "2025-08-17T09:45:02.629996"
+}

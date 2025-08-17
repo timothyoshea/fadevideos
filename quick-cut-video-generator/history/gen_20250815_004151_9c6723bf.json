@@ -1,0 +1,47 @@
+{
+  "headlines": [
+    "2025 is nearly over",
+    "Time"
+  ],
+  "bar_headers": [
+    "Founder to Founder:",
+    "Entrepreneur secret #23"
+  ],
+  "body_lines": [
+    "There are 4 months left in 2025.",
+    "Don't let anyone waste your time.",
+    "Get after your dreams.",
+    "getunlocked.ai"
+  ],
+  "font": "Arial",
+  "audio_filename": "98080fab_784866ff9f27fb7e_audio.mp3",
+  "videos_generated": 4,
+  "video_combinations": [
+    {
+      "headline": "2025 is nearly over",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_bbd0c859.mp4",
+      "url": "/static/video_bbd0c859.mp4"
+    },
+    {
+      "headline": "2025 is nearly over",
+      "bar_header": "Entrepreneur secret #23",
+      "filename": "video_1b63482b.mp4",
+      "url": "/static/video_1b63482b.mp4"
+    },
+    {
+      "headline": "Time",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_bcb6f5b8.mp4",
+      "url": "/static/video_bcb6f5b8.mp4"
+    },
+    {
+      "headline": "Time",
+      "bar_header": "Entrepreneur secret #23",
+      "filename": "video_ab1d30c1.mp4",
+      "url": "/static/video_ab1d30c1.mp4"
+    }
+  ],
+  "id": "gen_20250815_004151_9c6723bf",
+  "timestamp": "2025-08-15T00:41:51.938665"
+}

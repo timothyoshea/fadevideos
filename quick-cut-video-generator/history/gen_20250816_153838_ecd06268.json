@@ -1,0 +1,29 @@
+{
+  "headlines": [
+    "Rudyard"
+  ],
+  "bar_headers": [
+    "just the same\u2026"
+  ],
+  "body_lines": [
+    "If you can meet",
+    "with Triumph and Disaster",
+    "And treat those two impostors",
+    ""
+  ],
+  "font": "Arial",
+  "format": "black-two-paragraphs",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "Rudyard",
+      "bar_header": "just the same\u2026",
+      "filename": "video_902349b4.mp4",
+      "url": "/static/video_902349b4.mp4"
+    }
+  ],
+  "id": "gen_20250816_153838_ecd06268",
+  "timestamp": "2025-08-16T15:38:38.159911"
+}

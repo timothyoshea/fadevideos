@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Video Safe Area - Quick-Cut Video Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .two-column-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .left-column, .right-column {
+            flex: 1;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .content-section {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Video Upload Styles */
+        .video-upload {
+            border: 2px dashed #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .video-upload:hover {
+            border-color: #4facfe;
+            background: rgba(79, 172, 254, 0.05);
+        }
+
+        .video-upload.dragover {
+            border-color: #4facfe;
+            background: rgba(79, 172, 254, 0.1);
+        }
+
+        .video-upload input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Timing Controls */
+        .timing-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .timing-group {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .timing-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .timing-input {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .timing-unit {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Safe Area Preview */
+        .phone-preview {
+            width: 200px;
+            height: 500px;
+            background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            color: white;
+            font-size: 14px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-video-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .preview-safe-area {
+            position: absolute;
+            border: 2px dashed #4facfe;
+            background: rgba(79, 172, 254, 0.1);
+        }
+
+        .preview-text-overlay {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px black;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px;
+            border-radius: 4px;
+            font-size: 10px;
+            line-height: 1.2;
+        }
+
+        /* Generate Section */
+        .generate-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .primary-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .primary-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+            padding: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .video-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .video-item video {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .video-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #1565c0;
+        }
+
+        .info-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1>🎬 Background Video Safe Area</h1>
+                <p>Create videos with background video and auto-sizing text overlays in safe area</p>
+            </div>
+
+            <div class="content-section">
+                <form id="videoForm">
+                    <div class="two-column-container">
+                        <!-- Left Column: Inputs -->
+                        <div class="left-column">
+                            <!-- Text Overlays Section -->
+                            <div class="section-title">✨ Text Overlays (3 Variations)</div>
+                            
+                            <div class="form-group">
+                                <label for="text_overlay_1" class="form-label">Text Overlay 1</label>
+                                <textarea id="text_overlay_1" name="text_overlay_1" class="form-textarea" 
+                                          placeholder="Enter first text overlay (auto-sized to fit safe area)" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="text_overlay_2" class="form-label">Text Overlay 2</label>
+                                <textarea id="text_overlay_2" name="text_overlay_2" class="form-textarea" 
+                                          placeholder="Enter second text overlay (auto-sized to fit safe area)"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="text_overlay_3" class="form-label">Text Overlay 3</label>
+                                <textarea id="text_overlay_3" name="text_overlay_3" class="form-textarea" 
+                                          placeholder="Enter third text overlay (auto-sized to fit safe area)"></textarea>
+                            </div>
+
+                            <!-- Timing Controls Section -->
+                            <div class="section-title">⏱️ Flash Timing Controls</div>
+                            
+                            <div class="timing-controls">
+                                <div class="timing-group">
+                                    <div class="timing-label">Flash In</div>
+                                    <input type="number" id="flash_in_duration" name="flash_in_duration" 
+                                           class="timing-input" value="1.0" min="0.1" max="5.0" step="0.1">
+                                    <div class="timing-unit">seconds</div>
+                                </div>
+                                <div class="timing-group">
+                                    <div class="timing-label">Display</div>
+                                    <input type="number" id="display_duration" name="display_duration" 
+                                           class="timing-input" value="3.0" min="0.5" max="5.0" step="0.1">
+                                    <div class="timing-unit">seconds</div>
+                                </div>
+                                <div class="timing-group">
+                                    <div class="timing-label">Flash Out</div>
+                                    <input type="number" id="flash_out_duration" name="flash_out_duration" 
+                                           class="timing-input" value="1.0" min="0.1" max="5.0" step="0.1">
+                                    <div class="timing-unit">seconds</div>
+                                </div>
+                            </div>
+
+                            <div class="info-box">
+                                <div class="info-title">Safe Area Technology</div>
+                                Text automatically resizes to fit within the safe area (maximum 2 lines). 
+                                Longer text will use smaller font sizes to ensure perfect fit.
+                            </div>
+
+                            <!-- Background Video Section -->
+                            <div class="section-title">🎥 Background Video</div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Background Video File</label>
+                                <div class="video-upload" onclick="document.getElementById('background_video').click();">
+                                    <input type="file" id="background_video" name="background_video" 
+                                           accept="video/mp4,video/mov,video/avi,video/mkv,video/webm,.mp4,.mov,.avi,.mkv,.webm">
+                                    <div class="upload-icon">🎬</div>
+                                    <div class="upload-text">Click to select background video or drag & drop</div>
+                                    <div class="upload-hint">Supports: MP4, MOV, AVI, MKV, WebM</div>
+                                </div>
+                                <div class="selected-video" id="selectedVideo"></div>
+                            </div>
+
+                            <!-- Audio Section -->
+                            <div class="section-title">🎵 Audio Selection</div>
+                            
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="audio_source_upload" name="audio_source" value="upload" checked>
+                                    <label for="audio_source_upload">📁 Upload new file</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="audio_source_library" name="audio_source" value="library">
+                                    <label for="audio_source_library">📚 Select from library</label>
+                                </div>
+                            </div>
+
+                            <!-- Upload Section -->
+                            <div id="uploadSection" style="margin-bottom: 20px;">
+                                <div class="form-group">
+                                    <label>Audio File (MP3 or WAV)</label>
+                                    <div class="video-upload" onclick="document.getElementById('audio_file').click();" style="margin-bottom: 15px;">
+                                        <input type="file" id="audio_file" name="audio_file" accept="audio/mp3,audio/wav,.mp3,.wav" style="display: none;">
+                                        <div class="upload-text">
+                                            📁 Click to select audio file or drag & drop
+                                        </div>
+                                        <div class="selected-file" id="selectedFile"></div>
+                                    </div>
+                                    
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="saveToLibrary" style="margin: 0;">
+                                        <label for="saveToLibrary" style="margin-left: 8px; cursor: pointer;">
+                                            📤 Save this file to audio library for future use
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Library Selection Section -->
+                            <div id="librarySection" style="display: none; margin-bottom: 20px;">
+                                <div class="form-group">
+                                    <label for="library_audio_select">Select Audio from Library</label>
+                                    <select id="library_audio_select" name="library_audio_id" class="form-select" style="margin-bottom: 15px;">
+                                        <option value="">Loading library...</option>
+                                    </select>
+                                    <div id="libraryEmpty" style="display: none; font-style: italic; color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                                        No audio files in library yet. Upload some files first!
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Font Selection -->
+                            <div class="form-group">
+                                <label for="font" class="form-label">Font Style</label>
+                                <select id="font" name="font" class="form-select">
+                                    <option value="Arial">Arial</option>
+                                    <option value="Helvetica">Helvetica</option>
+                                    <option value="Montserrat">Montserrat</option>
+                                    <option value="Lato">Lato</option>
+                                    <option value="Roboto">Roboto</option>
+                                    <option value="Oswald">Oswald</option>
+                                    <option value="Open Sans">Open Sans</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Preview -->
+                        <div class="right-column">
+                            <div class="section-title">📱 Safe Area Preview</div>
+                            
+                            <div class="phone-preview" id="phonePreview">
+                                <div class="preview-video-area" id="previewVideoArea">
+                                    Background Video Area
+                                </div>
+                                <div class="preview-safe-area" id="previewSafeArea" 
+                                     style="left: 30px; top: 120px; width: 140px; height: 140px;">
+                                </div>
+                                <div class="preview-text-overlay" id="previewTextOverlay" 
+                                     style="left: 35px; top: 125px; width: 130px; height: 130px;">
+                                    Text will auto-size to fit here
+                                </div>
+                            </div>
+
+                            <div style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: #666;">
+                                Safe area is automatically calculated<br>
+                                Text resizes to fit perfectly
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Generate Section -->
+            <div class="generate-section">
+                <div class="error-message" id="errorMessage"></div>
+                
+                <button type="button" class="primary-button" id="generateBtn" onclick="generateVideos()">
+                    🎬 Generate Videos
+                </button>
+                
+                <div class="loading" id="loadingSection">
+                    <div class="spinner"></div>
+                    <p>Generating your videos... This may take a few minutes.</p>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <h3>✅ Your Generated Videos</h3>
+                <div class="video-grid" id="videoGrid"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('resultsSection').style.display='none'">
+                        🔄 Generate More Videos
+                    </button>
+                    <a href="/" class="back-btn" style="margin-left: 10px;">🏠 Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Audio source toggle
+        document.querySelectorAll('input[name="audio_source"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const uploadSection = document.getElementById('uploadSection');
+                const librarySection = document.getElementById('librarySection');
+                
+                if (this.value === 'upload') {
+                    uploadSection.style.display = 'block';
+                    librarySection.style.display = 'none';
+                } else {
+                    uploadSection.style.display = 'none';
+                    librarySection.style.display = 'block';
+                    loadAudioLibrary();
+                }
+            });
+        });
+
+        // Background video file selection
+        document.getElementById('background_video').addEventListener('change', function(e) {
+            const selectedVideoDiv = document.getElementById('selectedVideo');
+            if (e.target.files[0]) {
+                selectedVideoDiv.textContent = `Selected: ${e.target.files[0].name}`;
+                updatePreview();
+            } else {
+                selectedVideoDiv.textContent = '';
+            }
+        });
+
+        // Audio file selection
+        document.getElementById('audio_file').addEventListener('change', function() {
+            const fileName = this.files[0] ? this.files[0].name : '';
+            document.getElementById('selectedFile').textContent = fileName ? `Selected: ${fileName}` : '';
+        });
+
+        // Timing validation
+        function validateTiming() {
+            const flashIn = parseFloat(document.getElementById('flash_in_duration').value) || 0;
+            const display = parseFloat(document.getElementById('display_duration').value) || 0;
+            const flashOut = parseFloat(document.getElementById('flash_out_duration').value) || 0;
+            const total = flashIn + display + flashOut;
+            
+            if (total > 6.0) {
+                showError(`Total timing (${total.toFixed(1)}s) cannot exceed 6 seconds`);
+                return false;
+            }
+            return true;
+        }
+
+        // Timing inputs event listeners
+        ['flash_in_duration', 'display_duration', 'flash_out_duration'].forEach(id => {
+            document.getElementById(id).addEventListener('input', validateTiming);
+        });
+
+        // Preview update
+        function updatePreview() {
+            const textOverlay = document.getElementById('text_overlay_1').value || 'Text will auto-size to fit here';
+            document.getElementById('previewTextOverlay').textContent = textOverlay;
+        }
+
+        // Text inputs event listeners
+        ['text_overlay_1', 'text_overlay_2', 'text_overlay_3'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updatePreview);
+        });
+
+        // Audio Library Functions (reused from other tools)
+        function loadAudioLibrary() {
+            fetch('/api/audio-library')
+                .then(response => response.json())
+                .then(data => {
+                    const selectElement = document.getElementById('library_audio_select');
+                    const emptyDiv = document.getElementById('libraryEmpty');
+                    
+                    selectElement.innerHTML = '<option value="">Choose an audio file...</option>';
+                    
+                    if (data.status === 'success' && data.library_files.length > 0) {
+                        emptyDiv.style.display = 'none';
+                        selectElement.style.display = 'block';
+                        
+                        data.library_files.forEach(file => {
+                            const option = document.createElement('option');
+                            option.value = file.id;
+                            option.textContent = `${file.original_name} (Used: ${file.used_count} times)`;
+                            selectElement.appendChild(option);
+                        });
+                    } else {
+                        emptyDiv.style.display = 'block';
+                        selectElement.style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading audio library:', error);
+                });
+        }
+
+        // Generate Videos
+        function generateVideos() {
+            if (!validateTiming()) return;
+
+            const formData = new FormData();
+            
+            // Add text overlays
+            ['text_overlay_1', 'text_overlay_2', 'text_overlay_3'].forEach(id => {
+                const value = document.getElementById(id).value;
+                if (value.trim()) {
+                    formData.append(id, value);
+                }
+            });
+
+            // Add timing parameters
+            formData.append('flash_in_duration', document.getElementById('flash_in_duration').value);
+            formData.append('display_duration', document.getElementById('display_duration').value);
+            formData.append('flash_out_duration', document.getElementById('flash_out_duration').value);
+
+            // Add font
+            formData.append('font', document.getElementById('font').value);
+
+            // Add background video
+            const videoFile = document.getElementById('background_video').files[0];
+            if (videoFile) {
+                formData.append('background_video', videoFile);
+            } else {
+                showError('Background video is required');
+                return;
+            }
+
+            // Add audio source and audio
+            const audioSource = document.querySelector('input[name="audio_source"]:checked').value;
+            formData.append('audio_source', audioSource);
+
+            if (audioSource === 'upload') {
+                const audioFile = document.getElementById('audio_file').files[0];
+                if (audioFile) {
+                    formData.append('audio_file', audioFile);
+                }
+
+                if (document.getElementById('saveToLibrary').checked) {
+                    formData.append('save_audio_to_library', 'on');
+                }
+            } else {
+                const selectedAudio = document.getElementById('library_audio_select').value;
+                if (selectedAudio) {
+                    formData.append('library_audio_id', selectedAudio);
+                }
+            }
+
+            // Show loading
+            document.getElementById('generateBtn').style.display = 'none';
+            document.getElementById('loadingSection').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+
+            // Make request
+            fetch('/create-videos-background-video-safe-area', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('loadingSection').style.display = 'none';
+                
+                if (data.status === 'success') {
+                    displayResults(data.videos);
+                } else {
+                    showError(data.message);
+                }
+            })
+            .catch(error => {
+                document.getElementById('loadingSection').style.display = 'none';
+                showError('Network error. Please try again.');
+                console.error('Error:', error);
+            });
+        }
+
+        function displayResults(videos) {
+            const videoGrid = document.getElementById('videoGrid');
+            videoGrid.innerHTML = videos.map(video => `
+                <div class="video-item">
+                    <video controls>
+                        <source src="${video.url}" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <strong>Text:</strong> ${video.text_overlay}<br>
+                        <strong>Video:</strong> #${video.video_index}
+                    </div>
+                    <a href="${video.url}" download="${video.filename}" class="download-btn">Download</a>
+                </div>
+            `).join('');
+            
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            
+            document.getElementById('generateBtn').style.display = 'block';
+            document.getElementById('generateBtn').textContent = '🎬 Generate More Videos';
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            document.getElementById('generateBtn').style.display = 'block';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+        });
+    </script>
+</body>
+</html>

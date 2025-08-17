@@ -1,0 +1,29 @@
+{
+  "headlines": [
+    "Bro..."
+  ],
+  "bar_headers": [
+    "just the same\u2026"
+  ],
+  "body_lines": [
+    "If you can meet",
+    "with Triumph and Disaster",
+    "And treat those two impostors",
+    ""
+  ],
+  "font": "Arial",
+  "format": "black-two-paragraphs",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "Bro...",
+      "bar_header": "just the same\u2026",
+      "filename": "video_9d9b371e.mp4",
+      "url": "/static/video_9d9b371e.mp4"
+    }
+  ],
+  "id": "gen_20250816_155323_09de3642",
+  "timestamp": "2025-08-16T15:53:23.163940"
+}

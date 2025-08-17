@@ -1,0 +1,34 @@
+{
+  "headlines": [
+    "Mindset upgrade"
+  ],
+  "bar_headers": [
+    "Founder to Founder:",
+    "Entrepreneur secret #27:"
+  ],
+  "body_lines": [
+    "Your mindset is the software",
+    "that runs your entire life.",
+    "Upgrade accordingly",
+    "Read how below..."
+  ],
+  "font": "Arial",
+  "audio_filename": "69474a39_relaxing-ambient-music-for-tiktok-videos-312506.mp3",
+  "videos_generated": 2,
+  "video_combinations": [
+    {
+      "headline": "Mindset upgrade",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_2d5f5557.mp4",
+      "url": "/static/video_2d5f5557.mp4"
+    },
+    {
+      "headline": "Mindset upgrade",
+      "bar_header": "Entrepreneur secret #27:",
+      "filename": "video_d308ce91.mp4",
+      "url": "/static/video_d308ce91.mp4"
+    }
+  ],
+  "id": "gen_20250815_071617_ff5138c3",
+  "timestamp": "2025-08-15T07:16:17.559247"
+}

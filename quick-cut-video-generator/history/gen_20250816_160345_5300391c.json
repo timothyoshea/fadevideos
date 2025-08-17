@@ -1,0 +1,46 @@
+{
+  "white_bar_texts": [
+    "bro...mindset?"
+  ],
+  "image_source": "upload",
+  "selected_image_ids": [
+    "image_20250816_160329_ab57239f",
+    "image_20250816_160329_0fbed195"
+  ],
+  "image_references": [
+    {
+      "image_id": "image_20250816_160329_ab57239f",
+      "original_name": "mindset10.png",
+      "thumbnail_url": "/api/image-library/image_20250816_160329_ab57239f/download?thumbnail=true",
+      "source": "library"
+    },
+    {
+      "image_id": "image_20250816_160329_0fbed195",
+      "original_name": "mindset11.png",
+      "thumbnail_url": "/api/image-library/image_20250816_160329_0fbed195/download?thumbnail=true",
+      "source": "library"
+    }
+  ],
+  "font": "Arial",
+  "line_spacing": 1.4,
+  "format": "image-fade-in-out",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 2,
+  "video_combinations": [
+    {
+      "white_bar_text": "bro...mindset?",
+      "image_index": 1,
+      "filename": "video_92760f25.mp4",
+      "url": "/static/video_92760f25.mp4"
+    },
+    {
+      "white_bar_text": "bro...mindset?",
+      "image_index": 2,
+      "filename": "video_ba5adcdf.mp4",
+      "url": "/static/video_ba5adcdf.mp4"
+    }
+  ],
+  "id": "gen_20250816_160345_5300391c",
+  "timestamp": "2025-08-16T16:03:45.796762"
+}

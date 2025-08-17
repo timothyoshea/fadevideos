@@ -1,0 +1,28 @@
+{
+  "headlines": [
+    "Bro..."
+  ],
+  "bar_headers": [
+    "Founder to Founder"
+  ],
+  "body_lines": [
+    "If you can meet",
+    "with Triumph and Disaster",
+    "And treat those two impostors",
+    "just the same\u2026"
+  ],
+  "font": "Arial",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "Bro...",
+      "bar_header": "Founder to Founder",
+      "filename": "video_4892b7e3.mp4",
+      "url": "/static/video_4892b7e3.mp4"
+    }
+  ],
+  "id": "gen_20250816_154333_a8a116e6",
+  "timestamp": "2025-08-16T15:43:33.454396"
+}

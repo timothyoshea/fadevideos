@@ -36,6 +36,13 @@ When working on this repository, you MUST follow these rules:
 - **Format**: White bar text + image with fade transitions
 - **Status**: ✅ Working - Hands Off
 
+### 🎬 BACKGROUND VIDEO SAFE AREA (New Tool - Safe to Modify)
+- **Function**: `generate_video_background_video_safe_area()`
+- **Route**: `/create-videos-background-video-safe-area`
+- **Template**: `background-video-safe-area.html`
+- **Format**: Background video + auto-sizing text overlay in safe area
+- **Status**: 🆕 New - Can be modified/improved
+
 ## 🔧 Working on Existing Tools
 
 When user says "work on [TOOL_NAME]", only modify:
@@ -54,6 +61,11 @@ When user says "work on [TOOL_NAME]", only modify:
 - Function: `generate_video_image_fade_in_out()` (lines ~918-1130)
 - Route: `/create-videos-image-fade-in-out` handler
 - Template: `templates/image-fade-in-out.html`
+
+### For BACKGROUND VIDEO SAFE AREA:
+- Function: `generate_video_background_video_safe_area()` (lines ~1120-1331)
+- Route: `/create-videos-background-video-safe-area` handler
+- Template: `templates/background-video-safe-area.html`
 
 ## 🆕 Creating New Tools
 

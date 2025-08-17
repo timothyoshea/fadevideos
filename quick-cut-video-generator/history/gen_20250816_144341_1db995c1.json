@@ -1,0 +1,36 @@
+{
+  "headlines": [
+    "If I had to start again..."
+  ],
+  "bar_headers": [
+    "Never give up.",
+    "Never surrender."
+  ],
+  "body_lines": [
+    "The easiest way to fail",
+    "is to never start",
+    "You think you dont fail",
+    "But you fail by default"
+  ],
+  "font": "Arial",
+  "format": "black-two-paragraphs",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 2,
+  "video_combinations": [
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Never give up.",
+      "filename": "video_94393a2b.mp4",
+      "url": "/static/video_94393a2b.mp4"
+    },
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Never surrender.",
+      "filename": "video_7a412482.mp4",
+      "url": "/static/video_7a412482.mp4"
+    }
+  ],
+  "id": "gen_20250816_144341_1db995c1",
+  "timestamp": "2025-08-16T14:43:41.623131"
+}

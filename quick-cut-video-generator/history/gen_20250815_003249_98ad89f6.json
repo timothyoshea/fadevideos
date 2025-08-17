@@ -1,0 +1,27 @@
+{
+  "headlines": [
+    "Mindset"
+  ],
+  "bar_headers": [
+    "Founder to Founder:"
+  ],
+  "body_lines": [
+    "Your mindset is the software",
+    "that runs your entire life.",
+    "Upgrade accordingly",
+    "getunlocked.ai"
+  ],
+  "font": "Arial",
+  "audio_filename": "c6aa8085_relaxing-ambient-music-for-tiktok-videos-312506.mp3",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "Mindset",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_f7cf00c3.mp4",
+      "url": "/static/video_f7cf00c3.mp4"
+    }
+  ],
+  "id": "gen_20250815_003249_98ad89f6",
+  "timestamp": "2025-08-15T00:32:49.810835"
+}

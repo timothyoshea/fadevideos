@@ -1,0 +1,60 @@
+{
+  "headlines": [
+    "If I had to start again...",
+    "How to begin",
+    "543543543"
+  ],
+  "bar_headers": [
+    "Entrepreneur secret #27",
+    "6788785"
+  ],
+  "body_lines": [
+    "...from scratch.",
+    "this is what I would do.",
+    "Upgrade accordingly",
+    "Read caption..."
+  ],
+  "font": "Arial",
+  "audio_filename": "6e2638de_784866ff9f27fb7e_audio.mp3",
+  "videos_generated": 6,
+  "video_combinations": [
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Entrepreneur secret #27",
+      "filename": "video_f43cc1e0.mp4",
+      "url": "/static/video_f43cc1e0.mp4"
+    },
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "6788785",
+      "filename": "video_00b0cdae.mp4",
+      "url": "/static/video_00b0cdae.mp4"
+    },
+    {
+      "headline": "How to begin",
+      "bar_header": "Entrepreneur secret #27",
+      "filename": "video_39e49052.mp4",
+      "url": "/static/video_39e49052.mp4"
+    },
+    {
+      "headline": "How to begin",
+      "bar_header": "6788785",
+      "filename": "video_ac067524.mp4",
+      "url": "/static/video_ac067524.mp4"
+    },
+    {
+      "headline": "543543543",
+      "bar_header": "Entrepreneur secret #27",
+      "filename": "video_e6761a13.mp4",
+      "url": "/static/video_e6761a13.mp4"
+    },
+    {
+      "headline": "543543543",
+      "bar_header": "6788785",
+      "filename": "video_df68cdfc.mp4",
+      "url": "/static/video_df68cdfc.mp4"
+    }
+  ],
+  "id": "gen_20250815_135540_240fe4ae",
+  "timestamp": "2025-08-15T13:55:40.256327"
+}

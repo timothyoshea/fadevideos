@@ -1,0 +1,47 @@
+{
+  "headlines": [
+    "Levelling up",
+    "On progress"
+  ],
+  "bar_headers": [
+    "Founder to Founder:",
+    "Entrepreneur secret #34:"
+  ],
+  "body_lines": [
+    "Life will be hardest when you are",
+    "transitioning into a new level.",
+    "Don't get discouraged.",
+    "getunlocked.ai"
+  ],
+  "font": "Arial",
+  "audio_filename": "5739bf55_relaxing-ambient-music-for-tiktok-videos-312506.mp3",
+  "videos_generated": 4,
+  "video_combinations": [
+    {
+      "headline": "Levelling up",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_b979f4d1.mp4",
+      "url": "/static/video_b979f4d1.mp4"
+    },
+    {
+      "headline": "Levelling up",
+      "bar_header": "Entrepreneur secret #34:",
+      "filename": "video_6f079a07.mp4",
+      "url": "/static/video_6f079a07.mp4"
+    },
+    {
+      "headline": "On progress",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_ea4b041d.mp4",
+      "url": "/static/video_ea4b041d.mp4"
+    },
+    {
+      "headline": "On progress",
+      "bar_header": "Entrepreneur secret #34:",
+      "filename": "video_095337b8.mp4",
+      "url": "/static/video_095337b8.mp4"
+    }
+  ],
+  "id": "gen_20250815_004609_eeb00541",
+  "timestamp": "2025-08-15T00:46:09.654216"
+}

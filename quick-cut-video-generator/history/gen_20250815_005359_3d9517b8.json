@@ -1,0 +1,34 @@
+{
+  "headlines": [
+    "Mindset"
+  ],
+  "bar_headers": [
+    "Founder to Founder:",
+    "Entrepreneur secret #27"
+  ],
+  "body_lines": [
+    "Your mindset is the software",
+    "that runs your entire life.",
+    "Upgrade accordingly",
+    "Read caption..."
+  ],
+  "font": "Arial",
+  "audio_filename": "f7b0ad3e_784866ff9f27fb7e_audio.mp3",
+  "videos_generated": 2,
+  "video_combinations": [
+    {
+      "headline": "Mindset",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_65cdd2dd.mp4",
+      "url": "/static/video_65cdd2dd.mp4"
+    },
+    {
+      "headline": "Mindset",
+      "bar_header": "Entrepreneur secret #27",
+      "filename": "video_6c29c958.mp4",
+      "url": "/static/video_6c29c958.mp4"
+    }
+  ],
+  "id": "gen_20250815_005359_3d9517b8",
+  "timestamp": "2025-08-15T00:53:59.251798"
+}

@@ -1,0 +1,46 @@
+{
+  "white_bar_texts": [
+    "dasd\r\nasfasfasf"
+  ],
+  "image_source": "upload",
+  "selected_image_ids": [
+    "image_20250816_144000_3e195411",
+    "image_20250816_144000_9880c5e2"
+  ],
+  "image_references": [
+    {
+      "image_id": "image_20250816_144000_3e195411",
+      "original_name": "mindimage.png",
+      "thumbnail_url": "/api/image-library/image_20250816_144000_3e195411/download?thumbnail=true",
+      "source": "library"
+    },
+    {
+      "image_id": "image_20250816_144000_9880c5e2",
+      "original_name": "Screenshot 2025-08-15 at 20.20.40.png",
+      "thumbnail_url": "/api/image-library/image_20250816_144000_9880c5e2/download?thumbnail=true",
+      "source": "library"
+    }
+  ],
+  "font": "Arial",
+  "line_spacing": 1.4,
+  "format": "image-fade-in-out",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 2,
+  "video_combinations": [
+    {
+      "white_bar_text": "dasd\r\nasfasfasf",
+      "image_index": 1,
+      "filename": "video_13026253.mp4",
+      "url": "/static/video_13026253.mp4"
+    },
+    {
+      "white_bar_text": "dasd\r\nasfasfasf",
+      "image_index": 2,
+      "filename": "video_82788f7e.mp4",
+      "url": "/static/video_82788f7e.mp4"
+    }
+  ],
+  "id": "gen_20250816_144021_49ce6aff",
+  "timestamp": "2025-08-16T14:40:21.482693"
+}

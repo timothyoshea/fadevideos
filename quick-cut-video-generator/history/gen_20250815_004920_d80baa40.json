@@ -1,0 +1,34 @@
+{
+  "headlines": [
+    "Build together"
+  ],
+  "bar_headers": [
+    "Founder to Founder:",
+    "Founders need to read this..."
+  ],
+  "body_lines": [
+    "Make money together.",
+    "Stay loyal, make each other smile.",
+    "Stay low key. Work as a team.",
+    "getunlocked.ai"
+  ],
+  "font": "Arial",
+  "audio_filename": "189877ee_relaxing-ambient-music-for-tiktok-videos-312506.mp3",
+  "videos_generated": 2,
+  "video_combinations": [
+    {
+      "headline": "Build together",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_1d6233d1.mp4",
+      "url": "/static/video_1d6233d1.mp4"
+    },
+    {
+      "headline": "Build together",
+      "bar_header": "Founders need to read this...",
+      "filename": "video_79e4a8f4.mp4",
+      "url": "/static/video_79e4a8f4.mp4"
+    }
+  ],
+  "id": "gen_20250815_004920_d80baa40",
+  "timestamp": "2025-08-15T00:49:20.063968"
+}

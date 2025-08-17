@@ -1,0 +1,33 @@
+{
+  "white_bar_texts": [
+    "dasd\r\nasfasfasf"
+  ],
+  "image_source": "upload",
+  "selected_image_ids": [
+    "image_20250816_142215_e641e5d8"
+  ],
+  "image_references": [
+    {
+      "image_id": "image_20250816_142215_e641e5d8",
+      "original_name": "mindimage.png",
+      "thumbnail_url": "/api/image-library/image_20250816_142215_e641e5d8/download?thumbnail=true",
+      "source": "library"
+    }
+  ],
+  "font": "Arial",
+  "line_spacing": 1.4,
+  "format": "image-fade-in-out",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "white_bar_text": "dasd\r\nasfasfasf",
+      "image_index": 1,
+      "filename": "video_97f1b24d.mp4",
+      "url": "/static/video_97f1b24d.mp4"
+    }
+  ],
+  "id": "gen_20250816_142225_c9639954",
+  "timestamp": "2025-08-16T14:22:25.306382"
+}

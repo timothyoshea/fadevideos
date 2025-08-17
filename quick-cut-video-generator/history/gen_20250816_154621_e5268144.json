@@ -1,0 +1,29 @@
+{
+  "headlines": [
+    "1"
+  ],
+  "bar_headers": [
+    "Water sets you free"
+  ],
+  "body_lines": [
+    "Drinking lots of water",
+    "help you avoid ",
+    "other peoples drama",
+    "as you're always peeing"
+  ],
+  "font": "Arial",
+  "format": "black-two-paragraphs",
+  "audio_filename": "8f89ea0b_eona-emotional-ambient-pop-351436.mp3",
+  "audio_library_id": null,
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "1",
+      "bar_header": "Water sets you free",
+      "filename": "video_f29e3359.mp4",
+      "url": "/static/video_f29e3359.mp4"
+    }
+  ],
+  "id": "gen_20250816_154621_e5268144",
+  "timestamp": "2025-08-16T15:46:21.012667"
+}

@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(brew install:*)",
+      "Bash(magick:*)",
+      "WebSearch",
+      "Bash(pip show:*)",
+      "WebFetch(domain:pillow.readthedocs.io)",
+      "WebFetch(domain:gist.github.com)",
+      "WebFetch(domain:matplotlib.org)",
+      "WebFetch(domain:freetype.org)",
+      "WebFetch(domain:dbader.org)",
+      "Bash(git add:*)",
+      "Bash(gh repo create:*)",
+      "Bash(git push:*)",
+      "Bash(git init:*)",
+      "Bash(lsof:*)",
+      "Bash(kill:*)",
+      "Bash(mv:*)",
+      "Bash(cp:*)",
+      "Bash(curl:*)",
+      "Bash(grep:*)",
+      "Bash(touch:*)",
+      "Bash(rm:*)",
+      "Bash(open /Users/timoshea/repos/fadevideos/quick-cut-video-generator/test_preview.html)",
+      "Bash(git reset:*)",
+      "Bash(git rm:*)"
+    ],
+    "deny": [],
+    "ask": [],
+    "defaultMode": "acceptEdits"
+  }
+}

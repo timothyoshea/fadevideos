@@ -1,0 +1,42 @@
+{
+  "headlines": [
+    "If I had to start again...",
+    "dadada",
+    "daDA"
+  ],
+  "bar_headers": [
+    "Founder to Founder:"
+  ],
+  "body_lines": [
+    "...from scratch.Dad",
+    "this is what I would do.",
+    "Upgrade accordingly",
+    "Read caption..."
+  ],
+  "font": "Arial",
+  "format": "black-two-paragraphs",
+  "audio_filename": null,
+  "videos_generated": 3,
+  "video_combinations": [
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_20f54c98.mp4",
+      "url": "/static/video_20f54c98.mp4"
+    },
+    {
+      "headline": "dadada",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_2dcb3171.mp4",
+      "url": "/static/video_2dcb3171.mp4"
+    },
+    {
+      "headline": "daDA",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_f7b73445.mp4",
+      "url": "/static/video_f7b73445.mp4"
+    }
+  ],
+  "id": "gen_20250815_180016_1ff4391a",
+  "timestamp": "2025-08-15T18:00:16.954525"
+}

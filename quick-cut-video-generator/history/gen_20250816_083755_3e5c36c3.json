@@ -1,0 +1,29 @@
+{
+  "white_bar_texts": [
+    "daDadaDASFAFA",
+    "AFAFASF"
+  ],
+  "image_source": "upload",
+  "selected_image_ids": [],
+  "font": "Arial",
+  "format": "image-fade-in-out",
+  "audio_filename": null,
+  "audio_library_id": null,
+  "videos_generated": 2,
+  "video_combinations": [
+    {
+      "white_bar_text": "daDadaDASFAFA",
+      "image_index": 1,
+      "filename": "video_97ba681a.mp4",
+      "url": "/static/video_97ba681a.mp4"
+    },
+    {
+      "white_bar_text": "AFAFASF",
+      "image_index": 1,
+      "filename": "video_4a4c60ca.mp4",
+      "url": "/static/video_4a4c60ca.mp4"
+    }
+  ],
+  "id": "gen_20250816_083755_3e5c36c3",
+  "timestamp": "2025-08-16T08:37:55.600109"
+}

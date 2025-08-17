@@ -1117,6 +1117,219 @@ def generate_video_image_fade_in_out(white_bar_text, image_path, font, audio_pat
         logger.error(f"Image Fade In Out video generation error: {str(e)}")
         raise e
 
+def generate_video_background_video_safe_area(text_overlay, background_video_path, font, audio_path, 
+                                            flash_in_duration=1.0, display_duration=3.0, flash_out_duration=1.0, 
+                                            cleanup_audio=True, cleanup_video=True):
+    """Generate Background Video Safe Area format video with auto-sizing text overlay"""
+    try:
+        # Video parameters
+        width, height = 1080, 1920
+        total_duration = 6.0
+        
+        # Safe area coordinates (centered rectangle with padding)
+        SAFE_AREA_X = 150  # Left margin
+        SAFE_AREA_Y = 600  # Top margin (below potential status bars)
+        SAFE_AREA_WIDTH = 780  # Available width (1080 - 2*150)
+        SAFE_AREA_HEIGHT = 720  # Available height for text
+        
+        clips = []
+        
+        # Load and prepare background video
+        if background_video_path and os.path.exists(background_video_path):
+            try:
+                background_video = VideoFileClip(background_video_path)
+                
+                # Resize background video to fit screen while maintaining aspect ratio
+                # Scale to cover entire screen (crop if necessary)
+                video_aspect = background_video.w / background_video.h
+                screen_aspect = width / height
+                
+                if video_aspect > screen_aspect:
+                    # Video is wider than screen - scale by height and crop width
+                    new_height = height
+                    new_width = int(height * video_aspect)
+                    x_offset = (new_width - width) // 2
+                    background_video = background_video.resize((new_width, new_height)).crop(x1=x_offset, x2=x_offset + width)
+                else:
+                    # Video is taller than screen - scale by width and crop height
+                    new_width = width
+                    new_height = int(width / video_aspect)
+                    y_offset = (new_height - height) // 2
+                    background_video = background_video.resize((new_width, new_height)).crop(y1=y_offset, y2=y_offset + height)
+                
+                # Set duration and loop if necessary
+                if background_video.duration < total_duration:
+                    # Loop the video to fill 6 seconds
+                    loops_needed = int(total_duration / background_video.duration) + 1
+                    background_video = concatenate_videoclips([background_video] * loops_needed)
+                
+                background_video = background_video.subclip(0, total_duration)
+                clips.append(background_video)
+                
+            except Exception as video_error:
+                logger.warning(f"Could not process background video: {video_error}")
+                # Fallback to black background
+                background_video = ColorClip(size=(width, height), color=(0, 0, 0), duration=total_duration)
+                clips.append(background_video)
+        else:
+            # Default black background if no video provided
+            background_video = ColorClip(size=(width, height), color=(0, 0, 0), duration=total_duration)
+            clips.append(background_video)
+        
+        # Create text overlay with auto-sizing
+        if text_overlay and text_overlay.strip():
+            # Auto-size text to fit safe area
+            def calculate_text_size(text, max_width, max_height, font_name, max_lines=2):
+                """Calculate optimal font size to fit text in safe area"""
+                # Start with a reasonable font size and work down
+                font_size = 120
+                min_font_size = 20
+                
+                while font_size >= min_font_size:
+                    try:
+                        # Create temporary text clip to measure
+                        temp_text = create_ultra_crisp_text_pil(
+                            text=text,
+                            fontsize=font_size,
+                            color='white',
+                            font_name=font_name,
+                            text_width=max_width,
+                            stroke_color='black',
+                            stroke_width=2,
+                            bold=True,
+                            opacity=1.0
+                        )
+                        
+                        # Check if text fits within safe area
+                        if temp_text.h <= max_height:
+                            return font_size
+                        
+                        # Clean up temporary clip
+                        if hasattr(temp_text, 'close'):
+                            temp_text.close()
+                            
+                    except Exception as e:
+                        logger.warning(f"Error measuring text at size {font_size}: {e}")
+                        
+                    font_size -= 5  # Reduce font size and try again
+                
+                return min_font_size  # Return minimum if nothing fits
+            
+            # Calculate optimal font size
+            optimal_font_size = calculate_text_size(
+                text_overlay, 
+                SAFE_AREA_WIDTH, 
+                SAFE_AREA_HEIGHT, 
+                font,
+                max_lines=2
+            )
+            
+            # Create the final text clip with optimal size
+            text_clip = create_ultra_crisp_text_pil(
+                text=text_overlay,
+                fontsize=optimal_font_size,
+                color='white',
+                font_name=font,
+                text_width=SAFE_AREA_WIDTH,
+                stroke_color='black',
+                stroke_width=2,
+                bold=True,
+                opacity=1.0
+            )
+            
+            # Position text in center of safe area
+            text_x = SAFE_AREA_X + (SAFE_AREA_WIDTH - text_clip.w) // 2
+            text_y = SAFE_AREA_Y + (SAFE_AREA_HEIGHT - text_clip.h) // 2
+            
+            # Calculate timing
+            total_text_duration = flash_in_duration + display_duration + flash_out_duration
+            text_start_time = (total_duration - total_text_duration) / 2  # Center the text timing in video
+            
+            # Apply flash timing effects
+            text_clip = (text_clip
+                        .set_position((text_x, text_y))
+                        .set_start(text_start_time)
+                        .set_duration(total_text_duration)
+                        .crossfadein(flash_in_duration)
+                        .crossfadeout(flash_out_duration))
+            
+            clips.append(text_clip)
+        
+        # Compose final video
+        final_video = CompositeVideoClip(clips)
+        
+        # Add audio if provided
+        if audio_path and os.path.exists(audio_path):
+            try:
+                audio = AudioFileClip(audio_path)
+                max_audio_duration = 0.3
+                original_duration = audio.duration
+                
+                if audio.duration > max_audio_duration:
+                    logger.info(f"Audio truncated from {original_duration:.1f}s to {max_audio_duration}s")
+                    audio = audio.subclip(0, max_audio_duration)
+                
+                audio = audio.set_start(5.7)
+                final_video = final_video.set_audio(audio)
+                
+            except Exception as audio_error:
+                logger.warning(f"Could not add audio: {audio_error}")
+        
+        # Generate unique filename
+        video_filename = f"video_{uuid.uuid4().hex[:8]}.mp4"
+        video_path = os.path.join(STATIC_FOLDER, video_filename)
+        
+        # Professional encoding
+        final_video.write_videofile(
+            video_path,
+            codec='libx264',
+            audio_codec='aac',
+            fps=30,
+            preset='slow',
+            ffmpeg_params=[
+                '-pix_fmt', 'yuv420p',
+                '-crf', '16',
+                '-profile:v', 'high',
+                '-level:v', '4.1',
+                '-x264-params', 'deblock=-2:-1:ref=4:no-dct-decimate=1:psy-rd=1.0:psy-rdo=1.0:me=umh:subme=8',
+                '-movflags', '+faststart',
+                '-colorspace', 'bt709',
+                '-color_primaries', 'bt709',
+                '-color_trc', 'bt709',
+                '-color_range', 'tv'
+            ],
+            bitrate='8000k',
+            verbose=False,
+            logger=None,
+            threads=4
+        )
+        
+        # Clean up clips
+        for clip in clips:
+            if hasattr(clip, 'close'):
+                clip.close()
+        
+        final_video.close()
+        
+        # Clean up files
+        if cleanup_audio and audio_path and os.path.exists(audio_path):
+            try:
+                os.remove(audio_path)
+            except:
+                pass
+                
+        if cleanup_video and background_video_path and os.path.exists(background_video_path):
+            try:
+                os.remove(background_video_path)
+            except:
+                pass
+        
+        return video_filename
+        
+    except Exception as e:
+        logger.error(f"Background Video Safe Area generation error: {str(e)}")
+        raise e
+
 @app.route('/')
 def home():
     return render_template('home.html')
@@ -1132,6 +1345,10 @@ def black_two_paragraphs():
 @app.route('/image-fade-in-out')
 def image_fade_in_out():
     return render_template('image-fade-in-out.html')
+
+@app.route('/background-video-safe-area')
+def background_video_safe_area():
+    return render_template('background-video-safe-area.html')
 
 @app.route('/create-videos', methods=['POST'])
 def create_videos():
@@ -1562,6 +1779,142 @@ def create_videos_image_fade_in_out():
         return jsonify({
             'status': 'error',
             'message': f'Image Fade In Out video generation failed: {str(e)}'
+        }), 500
+
+@app.route('/create-videos-background-video-safe-area', methods=['POST'])
+def create_videos_background_video_safe_area():
+    try:
+        # Extract text overlays (multiple variations)
+        text_overlays = [
+            request.form.get('text_overlay_1', '').strip(),
+            request.form.get('text_overlay_2', '').strip(),
+            request.form.get('text_overlay_3', '').strip()
+        ]
+        text_overlays = [text for text in text_overlays if text]  # Remove empty
+        
+        if not text_overlays:
+            return jsonify({
+                'status': 'error',
+                'message': 'At least one text overlay is required'
+            }), 400
+        
+        # Extract timing parameters
+        flash_in_duration = float(request.form.get('flash_in_duration', 1.0))
+        display_duration = float(request.form.get('display_duration', 3.0))
+        flash_out_duration = float(request.form.get('flash_out_duration', 1.0))
+        
+        # Validate timing
+        total_text_time = flash_in_duration + display_duration + flash_out_duration
+        if total_text_time > 6.0:
+            return jsonify({
+                'status': 'error',
+                'message': f'Total text timing ({total_text_time}s) cannot exceed 6 seconds'
+            }), 400
+        
+        font = request.form.get('font', 'Arial')
+        
+        # Handle background video source
+        video_source = request.form.get('video_source', 'upload')
+        background_video_path = None
+        
+        if video_source == 'upload':
+            # Handle video file upload
+            if 'background_video' in request.files:
+                video_file = request.files['background_video']
+                if video_file and video_file.filename:
+                    # Validate video file
+                    allowed_video_extensions = {'mp4', 'mov', 'avi', 'mkv', 'webm'}
+                    file_ext = video_file.filename.rsplit('.', 1)[1].lower() if '.' in video_file.filename else ''
+                    
+                    if file_ext not in allowed_video_extensions:
+                        return jsonify({
+                            'status': 'error',
+                            'message': f'Invalid video format. Allowed: {", ".join(allowed_video_extensions)}'
+                        }), 400
+                    
+                    # Save uploaded video
+                    video_filename = f"{uuid.uuid4().hex[:8]}_{video_file.filename}"
+                    background_video_path = os.path.join(UPLOAD_FOLDER, video_filename)
+                    video_file.save(background_video_path)
+            
+            if not background_video_path:
+                return jsonify({
+                    'status': 'error',
+                    'message': 'Background video is required'
+                }), 400
+        
+        # Handle audio input (reuse existing audio handling)
+        audio_path, audio_id, cleanup_audio, audio_error = handle_audio_for_video_generation(request)
+        if audio_error:
+            return jsonify({'status': 'error', 'message': audio_error}), 400
+        
+        # Generate videos for each text overlay
+        video_files = []
+        total_videos = len(text_overlays)
+        
+        for index, text_overlay in enumerate(text_overlays):
+            is_last_video = (index == total_videos - 1)
+            cleanup_audio_flag = cleanup_audio and is_last_video
+            cleanup_video_flag = False  # Don't cleanup during generation
+            
+            # Generate video
+            video_filename = generate_video_background_video_safe_area(
+                text_overlay=text_overlay,
+                background_video_path=background_video_path,
+                font=font,
+                audio_path=audio_path,
+                flash_in_duration=flash_in_duration,
+                display_duration=display_duration,
+                flash_out_duration=flash_out_duration,
+                cleanup_audio=cleanup_audio_flag,
+                cleanup_video=cleanup_video_flag
+            )
+            
+            video_files.append({
+                'filename': video_filename,
+                'url': f'/static/{video_filename}',
+                'text_overlay': text_overlay,
+                'video_index': index + 1
+            })
+        
+        # Cleanup background video after all videos are generated
+        if background_video_path and os.path.exists(background_video_path):
+            try:
+                os.remove(background_video_path)
+            except:
+                pass
+        
+        # Save to history
+        history_id = generate_history_id()
+        history_entry = {
+            'id': history_id,
+            'timestamp': datetime.now().isoformat(),
+            'text_overlays': text_overlays,
+            'font': font,
+            'flash_in_duration': flash_in_duration,
+            'display_duration': display_duration,
+            'flash_out_duration': flash_out_duration,
+            'format': 'background-video-safe-area',
+            'audio_filename': os.path.basename(audio_path) if audio_path else None,
+            'audio_library_id': audio_id,
+            'videos_generated': len(video_files),
+            'video_combinations': video_files
+        }
+        
+        save_generation_history(history_entry)
+        
+        return jsonify({
+            'status': 'success',
+            'videos': video_files,
+            'count': len(video_files),
+            'history_id': history_id
+        })
+        
+    except Exception as e:
+        logger.error(f"Error in create_videos_background_video_safe_area: {str(e)}")
+        return jsonify({
+            'status': 'error',
+            'message': f'Background Video Safe Area generation failed: {str(e)}'
         }), 500
 
 # History API Routes

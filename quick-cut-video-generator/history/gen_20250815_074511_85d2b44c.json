@@ -1,0 +1,27 @@
+{
+  "headlines": [
+    "Mindset upgrade"
+  ],
+  "bar_headers": [
+    "Founder to Founder:"
+  ],
+  "body_lines": [
+    "Your mindset is the software",
+    "that runs your entire life.",
+    "Upgrade accordingly",
+    "Read how below..."
+  ],
+  "font": "Arial",
+  "audio_filename": "988d936e_784866ff9f27fb7e_audio.mp3",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "Mindset upgrade",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_3ebfbcbd.mp4",
+      "url": "/static/video_3ebfbcbd.mp4"
+    }
+  ],
+  "id": "gen_20250815_074511_85d2b44c",
+  "timestamp": "2025-08-15T07:45:11.690104"
+}

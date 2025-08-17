@@ -1,0 +1,27 @@
+{
+  "headlines": [
+    "Your brain's operating system"
+  ],
+  "bar_headers": [
+    "Founder to Founder:"
+  ],
+  "body_lines": [
+    "Your mindset is the software",
+    "that runs your entire life.",
+    "Upgrade accordingly",
+    ""
+  ],
+  "font": "Arial",
+  "audio_filename": "e9eb0857_784866ff9f27fb7e_audio.mp3",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "Your brain's operating system",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_1a14ad18.mp4",
+      "url": "/static/video_1a14ad18.mp4"
+    }
+  ],
+  "id": "gen_20250815_065448_36f808f3",
+  "timestamp": "2025-08-15T06:54:48.082683"
+}

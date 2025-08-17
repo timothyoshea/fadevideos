@@ -1,0 +1,27 @@
+{
+  "headlines": [
+    "How many do you score?"
+  ],
+  "bar_headers": [
+    "Growth Mindset Test"
+  ],
+  "body_lines": [
+    "Your mindset is the software",
+    "that runs your entire life.",
+    "Upgrade accordingly",
+    "Read how below..."
+  ],
+  "font": "Arial",
+  "audio_filename": "705bd060_784866ff9f27fb7e_audio.mp3",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "How many do you score?",
+      "bar_header": "Growth Mindset Test",
+      "filename": "video_5c459085.mp4",
+      "url": "/static/video_5c459085.mp4"
+    }
+  ],
+  "id": "gen_20250815_100300_eb326e04",
+  "timestamp": "2025-08-15T10:03:00.689990"
+}

@@ -1,0 +1,23 @@
+{
+  "white_bar_texts": [
+    "upgrade your mind\r\nupgrade your income"
+  ],
+  "image_source": "upload",
+  "selected_image_ids": [],
+  "font": "Arial",
+  "line_spacing": 1.4,
+  "format": "image-fade-in-out",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "white_bar_text": "upgrade your mind\r\nupgrade your income",
+      "image_index": 1,
+      "filename": "video_38297b74.mp4",
+      "url": "/static/video_38297b74.mp4"
+    }
+  ],
+  "id": "gen_20250816_131543_92954302",
+  "timestamp": "2025-08-16T13:15:43.965813"
+}

@@ -1,0 +1,36 @@
+{
+  "headlines": [
+    "If I had to start again..."
+  ],
+  "bar_headers": [
+    "Never Give Up",
+    "Just move forwards"
+  ],
+  "body_lines": [
+    "The easiest way to fail",
+    "is to never start",
+    "You think you dont fail",
+    "But you fail by default"
+  ],
+  "font": "Arial",
+  "format": "black-two-paragraphs",
+  "audio_filename": "af534c95_interstella_chill.mp3",
+  "audio_library_id": null,
+  "videos_generated": 2,
+  "video_combinations": [
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Never Give Up",
+      "filename": "video_c70770b4.mp4",
+      "url": "/static/video_c70770b4.mp4"
+    },
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Just move forwards",
+      "filename": "video_324d7f89.mp4",
+      "url": "/static/video_324d7f89.mp4"
+    }
+  ],
+  "id": "gen_20250815_193501_e25bf5da",
+  "timestamp": "2025-08-15T19:35:01.065095"
+}

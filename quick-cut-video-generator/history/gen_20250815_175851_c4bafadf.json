@@ -1,0 +1,27 @@
+{
+  "headlines": [
+    "If I had to start again..."
+  ],
+  "bar_headers": [
+    "Founder to Founder:"
+  ],
+  "body_lines": [
+    "...from scratch.",
+    "this is what I would do.",
+    "Upgrade accordingly",
+    "Read caption..."
+  ],
+  "font": "Arial",
+  "audio_filename": "520271a9_784866ff9f27fb7e_audio.mp3",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_61e1eb5f.mp4",
+      "url": "/static/video_61e1eb5f.mp4"
+    }
+  ],
+  "id": "gen_20250815_175851_c4bafadf",
+  "timestamp": "2025-08-15T17:58:51.413799"
+}

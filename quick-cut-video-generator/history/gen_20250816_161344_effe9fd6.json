@@ -1,0 +1,33 @@
+{
+  "white_bar_texts": [
+    "bro...mindset?"
+  ],
+  "image_source": "library",
+  "selected_image_ids": [
+    "image_20250816_160639_b52a09c3"
+  ],
+  "image_references": [
+    {
+      "image_id": "image_20250816_160639_b52a09c3",
+      "original_name": "mindset20.png",
+      "thumbnail_url": "/api/image-library/image_20250816_160639_b52a09c3/download?thumbnail=true",
+      "source": "library"
+    }
+  ],
+  "font": "Arial",
+  "line_spacing": 1.4,
+  "format": "image-fade-in-out",
+  "audio_filename": "audio_20250815_200125_6236cc85.mp3",
+  "audio_library_id": "audio_20250815_200125_6236cc85",
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "white_bar_text": "bro...mindset?",
+      "image_index": 1,
+      "filename": "video_1f9f883d.mp4",
+      "url": "/static/video_1f9f883d.mp4"
+    }
+  ],
+  "id": "gen_20250816_161344_effe9fd6",
+  "timestamp": "2025-08-16T16:13:44.486887"
+}

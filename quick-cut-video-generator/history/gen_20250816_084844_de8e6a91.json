@@ -1,0 +1,23 @@
+{
+  "white_bar_texts": [
+    "Mindset asias  \r\nsasfasfp \r\nasfasf"
+  ],
+  "image_source": "upload",
+  "selected_image_ids": [],
+  "font": "Arial",
+  "line_spacing": 1.4,
+  "format": "image-fade-in-out",
+  "audio_filename": null,
+  "audio_library_id": null,
+  "videos_generated": 1,
+  "video_combinations": [
+    {
+      "white_bar_text": "Mindset asias  \r\nsasfasfp \r\nasfasf",
+      "image_index": 1,
+      "filename": "video_52c1d833.mp4",
+      "url": "/static/video_52c1d833.mp4"
+    }
+  ],
+  "id": "gen_20250816_084844_de8e6a91",
+  "timestamp": "2025-08-16T08:48:44.907503"
+}

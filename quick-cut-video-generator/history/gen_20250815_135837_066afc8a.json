@@ -1,0 +1,47 @@
+{
+  "headlines": [
+    "If I had to start again...",
+    "How to begin"
+  ],
+  "bar_headers": [
+    "Founder to Founder:",
+    "Entrepreneur secret #27"
+  ],
+  "body_lines": [
+    "...from scratch.",
+    "this is what I would do.",
+    "Upgrade accordingly",
+    "Read caption..."
+  ],
+  "font": "Arial",
+  "audio_filename": "79b83927_784866ff9f27fb7e_audio.mp3",
+  "videos_generated": 4,
+  "video_combinations": [
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_436d71df.mp4",
+      "url": "/static/video_436d71df.mp4"
+    },
+    {
+      "headline": "If I had to start again...",
+      "bar_header": "Entrepreneur secret #27",
+      "filename": "video_9ed7d7ed.mp4",
+      "url": "/static/video_9ed7d7ed.mp4"
+    },
+    {
+      "headline": "How to begin",
+      "bar_header": "Founder to Founder:",
+      "filename": "video_1d54f483.mp4",
+      "url": "/static/video_1d54f483.mp4"
+    },
+    {
+      "headline": "How to begin",
+      "bar_header": "Entrepreneur secret #27",
+      "filename": "video_7c5b42b0.mp4",
+      "url": "/static/video_7c5b42b0.mp4"
+    }
+  ],
+  "id": "gen_20250815_135837_066afc8a",
+  "timestamp": "2025-08-15T13:58:37.592095"
+}
